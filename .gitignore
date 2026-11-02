@@ -18,4 +18,4 @@ npm-debug.log*
 
 # Système
 .DS_Store
-.vscode/
+.vscode/uploads/

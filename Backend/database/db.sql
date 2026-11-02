@@ -142,4 +142,21 @@ CREATE TABLE IF NOT EXISTS article (
 CREATE INDEX idx_article_categorie ON article(categorie_id);
 CREATE INDEX idx_article_statut ON article(statut);
 
+CREATE TABLE IF NOT EXISTS piece_jointe (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    ticket_id INT UNSIGNED NOT NULL,
+    utilisateur_id INT UNSIGNED NOT NULL,
+    nom_original VARCHAR(255) NOT NULL,
+    nom_stocke VARCHAR(100) NOT NULL,
+    type_mime VARCHAR(100) NOT NULL,
+    taille INT UNSIGNED NOT NULL,
+    date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT uq_piece_jointe_stocke UNIQUE (nom_stocke),
+    CONSTRAINT fk_piece_jointe_ticket FOREIGN KEY (ticket_id) REFERENCES ticket(id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT fk_piece_jointe_utilisateur FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id) ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE INDEX idx_piece_jointe_ticket ON piece_jointe(ticket_id);
+
 SET FOREIGN_KEY_CHECKS = 1;

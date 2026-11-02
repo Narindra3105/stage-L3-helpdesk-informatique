@@ -24,6 +24,7 @@ app.use('/api/articles', require('./routes/article.routes'));
 app.use('/api/stats', require('./routes/stats.routes'));
 app.use('/api/techniciens', require('./routes/technicien.routes'));
 app.use('/api/profil', require('./routes/profil.routes'));
+app.use('/api/pieces-jointes', require('./routes/piece_jointe.routes'));
 
 app.use(notFound);
 app.use(errorHandler);
