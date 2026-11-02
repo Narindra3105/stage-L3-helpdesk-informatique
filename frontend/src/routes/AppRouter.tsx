@@ -3,7 +3,7 @@ import ProtectedRoute from './protectedRoute';
 import Layout from '../components/layout/Layout';
 import LoginPage from '../pages/LoginPage';
 import HomePage from '../pages/HomePage';
-import TicketsPage from '../pages/TicketsPage';
+import TicketsEntryPage from '../pages/TicketsEntryPage';
 import MesTicketsPage from '../pages/MesTicketsPage';
 import FileAttentePage from '../pages/FileAttentePage';
 import ActivitePage from '../pages/ActivitePage';
@@ -25,7 +25,7 @@ export default function AppRouter() {
         <Route element={<ProtectedRoute />}>
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
-            <Route path="/tickets" element={<TicketsPage />} />
+            <Route path="/tickets" element={<TicketsEntryPage />} />
             <Route path="/tickets/:id" element={<TicketDetailPage />} />
             <Route path="/base-connaissances" element={<ArticlesPage />} />
             <Route path="/base-connaissances/:id" element={<ArticleDetailPage />} />
