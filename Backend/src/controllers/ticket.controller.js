@@ -35,11 +35,23 @@ exports.getOne = async(req, res) =>{
 
 exports.create = async(req, res) =>{
     const {sujet, description, equipe_id, priorite_id, categorie_id} = req.body;
+
+    let equipeId = equipe_id;
+
+    if (req.user.role === 'demandeur') {
+        equipeId = await ticketModel.equipeParDefaut();
+        if (!equipeId) {
+            throw new AppError("Aucune équipe de support par défaut n'est configurée", 500);
+        }
+    } else if (!equipeId) {
+        throw new AppError("L'équipe est obligatoire", 400);
+    }
+
     try{
         const ticket = await ticketModel.create({
             sujet,
             description,
-            equipe_id,
+            equipe_id: equipeId,
             priorite_id,
             categorie_id,
             demandeur_id:req.user.id,

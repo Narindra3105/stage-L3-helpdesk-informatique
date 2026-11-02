@@ -19,7 +19,7 @@ const champsTexte = [
 
 const champsReferences = [
     body('equipe_id')
-        .notEmpty().withMessage("L'équipe est obligatoire").bail()
+        .optional()
         .isInt({min:1}).withMessage("L'identifiant de l'équipe doit être un entier positif")
         .toInt(),
 

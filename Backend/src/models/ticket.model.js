@@ -152,5 +152,10 @@ const transferer = async (id, deTechnicienId, versTechnicienId) => {
     );
     return result.affectedRows === 1;
 };
+const NOM_EQUIPE_DEFAUT = 'Support Helpdesk';
 
-module.exports = { findAll, findById, create, assigner,changerStatut,prendre,transferer, update, remove };
+const equipeParDefaut = async () => {
+    const [rows] = await pool.query('SELECT id FROM equipe WHERE nom = ?', [NOM_EQUIPE_DEFAUT]);
+    return rows[0] ? rows[0].id : null;
+};
+module.exports = { findAll, findById, create, assigner,changerStatut,prendre,transferer, update, remove,equipeParDefaut };
