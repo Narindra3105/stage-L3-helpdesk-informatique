@@ -31,7 +31,7 @@ export interface Ticket {
 export interface NouveauTicketPayload {
   sujet: string;
   description?: string;
-  equipe_id: number;
+  equipe_id?: number;
   priorite_id: number;
   categorie_id: number;
 }

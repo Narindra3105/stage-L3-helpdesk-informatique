@@ -5,7 +5,7 @@ import { getPriorites, getStatuts } from '../api/referentielService';
 import Modal from '../components/common/Modal';
 import CarteTicketDemandeur from '../components/tickets/CarteTicketDemandeur';
 import FiltresDemandeur from '../components/tickets/FiltresDemandeur';
-import NouveauTicketForm from '../components/tickets/NouveauTicketForm';
+import NouveauTicketDemandeurForm from '../components/tickets/NouveauTicketDemandeurForm';
 import { groupeTicket, libelleNomStatut } from '../utils/demandeur';
 import type { GroupeTicket } from '../utils/demandeur';
 import { messageErreur } from '../utils/erreurs';
@@ -156,7 +156,10 @@ export default function MesTicketsDemandeurPage() {
 
       {modalOuvert && (
         <Modal titre="Nouveau ticket" largeur="lg" onFermer={() => setModalOuvert(false)}>
-          <NouveauTicketForm onSucces={apresCreation} onAnnuler={() => setModalOuvert(false)} />
+          <NouveauTicketDemandeurForm
+            onSucces={apresCreation}
+            onAnnuler={() => setModalOuvert(false)}
+          />
         </Modal>
       )}
     </div>
