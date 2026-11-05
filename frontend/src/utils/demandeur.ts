@@ -51,3 +51,23 @@ export const estResoluCeMois = (ticket: Ticket): boolean =>
   Boolean(ticket.est_final) &&
   ticket.date_resolution !== null &&
   isSameMonth(new Date(ticket.date_resolution), new Date());
+
+export const dateMessage = (valeur: string): string => {
+  const date = new Date(valeur);
+  return isToday(date) ? format(date, 'HH:mm') : format(date, 'dd/MM HH:mm');
+};
+
+export const resolutionEstimee = (ticket: Ticket): string => {
+  if (ticket.est_final) {
+    return ticket.date_resolution
+      ? format(new Date(ticket.date_resolution), 'dd/MM/yyyy HH:mm')
+      : '—';
+  }
+  if (!ticket.date_limite_resolution) {
+    return 'Non définie';
+  }
+  const date = new Date(ticket.date_limite_resolution);
+  return isToday(date)
+    ? `avant ${format(date, 'HH:mm')}`
+    : `avant le ${format(date, 'dd/MM')} à ${format(date, 'HH:mm')}`;
+};

@@ -8,7 +8,7 @@ import MesTicketsPage from '../pages/MesTicketsPage';
 import FileAttentePage from '../pages/FileAttentePage';
 import ActivitePage from '../pages/ActivitePage';
 import ProfilPage from '../pages/ProfilPage';
-import TicketDetailPage from '../pages/TicketDetailPage';
+import TicketDetailEntryPage from '../pages/TicketDetailEntryPage';
 import ArticlesPage from '../pages/ArticlesPage';
 import ArticleDetailPage from '../pages/ArticleDetailPage';
 import ArticleEditorPage from '../pages/ArticleEditorPage';
@@ -26,7 +26,7 @@ export default function AppRouter() {
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/tickets" element={<TicketsEntryPage />} />
-            <Route path="/tickets/:id" element={<TicketDetailPage />} />
+            <Route path="/tickets/:id" element={<TicketDetailEntryPage />} />
             <Route path="/base-connaissances" element={<ArticlesPage />} />
             <Route path="/base-connaissances/:id" element={<ArticleDetailPage />} />
             <Route path="/profil" element={<ProfilPage />} />
