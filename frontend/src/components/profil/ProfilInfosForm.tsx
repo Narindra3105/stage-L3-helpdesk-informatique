@@ -4,6 +4,7 @@ import { modifierProfil } from '../../api/profilService';
 import { formatDateHeure } from '../../utils/date';
 import { codeStatut, erreursChamps, messageErreur } from '../../utils/erreurs';
 import { libellesRole } from '../../utils/roles';
+import { initiales, nomComplet } from '../../utils/format';
 import { classeChamp, classeLabel } from '../../utils/styles';
 import type { Utilisateur } from '../../types/user';
 
@@ -16,6 +17,7 @@ interface FormulaireInfos {
 interface ProfilInfosFormProps {
   profil: Utilisateur;
   equipeNom: string | null;
+  variante?: 'complet' | 'demandeur';
   onSucces: (utilisateur: Utilisateur) => void;
 }
 
@@ -25,7 +27,13 @@ const estChampConnu = (champ: string): champ is keyof FormulaireInfos => {
   return champsConnus.includes(champ);
 };
 
-export default function ProfilInfosForm({ profil, equipeNom, onSucces }: ProfilInfosFormProps) {
+export default function ProfilInfosForm({
+  profil,
+  equipeNom,
+  variante = 'complet',
+  onSucces,
+}: ProfilInfosFormProps) {
+
   const [erreur, setErreur] = useState<string | null>(null);
   const [succes, setSucces] = useState<boolean>(false);
 
@@ -80,7 +88,19 @@ export default function ProfilInfosForm({ profil, equipeNom, onSucces }: ProfilI
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-5">
       <h2 className="text-base font-semibold text-slate-900">Mes informations</h2>
-
+      {variante === 'demandeur' && (
+        <div className="mt-4 flex items-center gap-3">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-700">
+            {initiales(profil.prenom, profil.nom)}
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-slate-900">
+              {nomComplet(profil.prenom, profil.nom)}
+            </p>
+            <p className="truncate text-xs text-slate-500">{profil.email}</p>
+          </div>
+        </div>
+      )}
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-4 space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -149,20 +169,28 @@ export default function ProfilInfosForm({ profil, equipeNom, onSucces }: ProfilI
         </button>
       </form>
 
-      <dl className="mt-6 divide-y divide-slate-100 border-t border-slate-100 text-sm">
-        <div className="flex justify-between py-2.5">
-          <dt className="text-slate-500">Rôle</dt>
-          <dd className="font-medium text-slate-900">{libellesRole[profil.role]}</dd>
-        </div>
-        <div className="flex justify-between py-2.5">
-          <dt className="text-slate-500">Équipe</dt>
-          <dd className="font-medium text-slate-900">{equipeNom ?? '—'}</dd>
-        </div>
-        <div className="flex justify-between py-2.5">
-          <dt className="text-slate-500">Dernière connexion</dt>
-          <dd className="font-medium text-slate-900">{formatDateHeure(profil.derniere_activite)}</dd>
-        </div>
-      </dl>
+      {(variante === 'complet' || equipeNom) && (
+        <dl className="mt-6 divide-y divide-slate-100 border-t border-slate-100 text-sm">
+          {variante === 'complet' && (
+            <div className="flex justify-between py-2.5">
+              <dt className="text-slate-500">Rôle</dt>
+              <dd className="font-medium text-slate-900">{libellesRole[profil.role]}</dd>
+            </div>
+          )}
+          <div className="flex justify-between py-2.5">
+            <dt className="text-slate-500">{variante === 'demandeur' ? 'Service' : 'Équipe'}</dt>
+            <dd className="font-medium text-slate-900">{equipeNom ?? '—'}</dd>
+          </div>
+          {variante === 'complet' && (
+            <div className="flex justify-between py-2.5">
+              <dt className="text-slate-500">Dernière connexion</dt>
+              <dd className="font-medium text-slate-900">
+                {formatDateHeure(profil.derniere_activite)}
+              </dd>
+            </div>
+          )}
+        </dl>
+      )}
     </div>
   );
 }

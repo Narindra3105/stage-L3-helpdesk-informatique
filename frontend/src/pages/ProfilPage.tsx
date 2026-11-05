@@ -56,13 +56,21 @@ export default function ProfilPage() {
 
       {profil && (
         <div className="mt-6 grid max-w-3xl gap-6">
-          <ProfilInfosForm profil={profil} equipeNom={equipeNom} onSucces={apresModification} />
+          <ProfilInfosForm
+            profil={profil}
+            equipeNom={equipeNom}
+            variante={profil.role === 'demandeur' ? 'demandeur' : 'complet'}
+            onSucces={apresModification}
+          />
 
           {profil.role === 'technicien' && (
             <DisponibiliteCard profil={profil} onChange={apresModification} />
           )}
 
-          <MotDePasseForm />
+          <MotDePasseForm
+            replie={profil.role === 'demandeur'}
+            derniereConnexion={profil.role === 'demandeur' ? profil.derniere_activite : undefined}
+          />
         </div>
       )}
     </div>
