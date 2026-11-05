@@ -9,13 +9,13 @@ import FileAttentePage from '../pages/FileAttentePage';
 import ActivitePage from '../pages/ActivitePage';
 import ProfilPage from '../pages/ProfilPage';
 import TicketDetailEntryPage from '../pages/TicketDetailEntryPage';
-import ArticlesPage from '../pages/ArticlesPage';
 import ArticleDetailPage from '../pages/ArticleDetailPage';
 import ArticleEditorPage from '../pages/ArticleEditorPage';
 import TechniciensPage from '../pages/TechniciensPage';
 import UtilisateursPage from '../pages/UtilisateursPage';
 import RapportsSlaPage from '../pages/RapportsSlaPage';
 import ParametresPage from '../pages/ParametresPage';
+import ArticlesEntryPage from '../pages/ArticlesEntryPage';
 
 export default function AppRouter() {
   return (
@@ -27,7 +27,7 @@ export default function AppRouter() {
             <Route path="/" element={<HomePage />} />
             <Route path="/tickets" element={<TicketsEntryPage />} />
             <Route path="/tickets/:id" element={<TicketDetailEntryPage />} />
-            <Route path="/base-connaissances" element={<ArticlesPage />} />
+            <Route path="/base-connaissances" element={<ArticlesEntryPage />} />
             <Route path="/base-connaissances/:id" element={<ArticleDetailPage />} />
             <Route path="/profil" element={<ProfilPage />} />
             <Route element={<ProtectedRoute roles={['technicien']} />}>

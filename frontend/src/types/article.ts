@@ -3,6 +3,7 @@ export type StatutArticle = 'publie' | 'brouillon';
 export interface Article {
   id: number;
   titre: string;
+  extrait: string | null;
   categorie_id: number;
   categorie_nom: string;
   auteur_id: number;

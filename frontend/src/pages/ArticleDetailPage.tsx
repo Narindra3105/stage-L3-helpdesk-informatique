@@ -16,6 +16,7 @@ export default function ArticleDetailPage() {
 
   const navigate = useNavigate();
   const { user } = useAuth();
+  const estDemandeur = user?.role === 'demandeur';
 
   const [article, setArticle] = useState<ArticleDetail | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -60,7 +61,7 @@ export default function ArticleDetailPage() {
 
   const lienRetour = (
     <Link to="/base-connaissances" className="text-sm font-medium text-blue-700 hover:underline">
-      ← Retour à la base de connaissances
+        {estDemandeur ? "← Retour à l'aide" : '← Retour à la base de connaissances'}
     </Link>
   );
 
@@ -97,7 +98,7 @@ export default function ArticleDetailPage() {
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Badge couleur="bleu">{article.categorie_nom}</Badge>
-        <Badge couleur={statut.couleur}>{statut.libelle}</Badge>
+        {!estDemandeur && <Badge couleur={statut.couleur}>{statut.libelle}</Badge>}
       </div>
 
       <h1 className="mt-3 text-2xl font-bold text-slate-900">{article.titre}</h1>

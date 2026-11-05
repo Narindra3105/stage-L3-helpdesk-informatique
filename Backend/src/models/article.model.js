@@ -1,7 +1,8 @@
 const pool = require('../config/db');
 
 const COLONNES_LISTE = `
-    a.id, a.titre, a.categorie_id, c.nom AS categorie_nom,
+    a.id, a.titre, LEFT(a.contenu, 200) AS extrait,
+    a.categorie_id, c.nom AS categorie_nom,
     a.auteur_id, u.nom AS auteur_nom, u.prenom AS auteur_prenom,
     a.statut, a.nb_vues, a.taux_utilite, a.date_creation, a.date_maj
 `;

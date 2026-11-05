@@ -23,3 +23,11 @@ export const peutGererArticle = (user: Utilisateur | null, auteurId: number): bo
   }
   return user.role === 'technicien' && user.id === auteurId;
 };
+
+export const extraitCourt = (extrait: string | null, max: number = 110): string => {
+  if (!extrait) {
+    return '';
+  }
+  const texte = extrait.replace(/[#*_`>]/g, ' ').replace(/\s+/g, ' ').trim();
+  return texte.length > max ? `${texte.slice(0, max).trimEnd()}…` : texte;
+};
