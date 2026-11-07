@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { getArticles } from '../api/articleService';
 import { getCategories } from '../api/referentielService';
 import ArticleCard from '../components/articles/ArticleCard';
+import FilterSelect from '../components/common/FilterSelect';
+import SearchInput from '../components/common/SearchInput';
 import { useAuth } from '../hooks/useAuth';
 import { infosStatutArticle, listeStatutsArticle, peutEcrireArticles } from '../utils/articles';
 import { messageErreur } from '../utils/erreurs';
-import { classeChamp } from '../utils/styles';
 import type { Article } from '../types/article';
 import type { Categorie } from '../types/referentiel';
 
@@ -85,42 +86,28 @@ export default function ArticlesPage() {
 
       {!loading && !erreur && (
         <>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <input
-              type="text"
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <SearchInput
               value={recherche}
-              onChange={(e) => setRecherche(e.target.value)}
+              onChange={setRecherche}
               placeholder="Rechercher un article"
-              aria-label="Rechercher un article"
-              className={`${classeChamp} mt-0 w-full sm:w-72`}
             />
-            <select
+            <FilterSelect
+              label="Catégorie"
               value={categorieFiltre}
-              onChange={(e) => setCategorieFiltre(e.target.value)}
-              aria-label="Filtrer par catégorie"
-              className={`${classeChamp} mt-0 w-auto`}
-            >
-              <option value="">Toutes les catégories</option>
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.nom}
-                </option>
-              ))}
-            </select>
+              onChange={setCategorieFiltre}
+              options={categories.map((c) => ({ valeur: String(c.id), libelle: c.nom }))}
+            />
             {peutEcrire && (
-              <select
+              <FilterSelect
+                label="Statut"
                 value={statutFiltre}
-                onChange={(e) => setStatutFiltre(e.target.value)}
-                aria-label="Filtrer par statut"
-                className={`${classeChamp} mt-0 w-auto`}
-              >
-                <option value="">Tous les statuts</option>
-                {listeStatutsArticle.map((s) => (
-                  <option key={s} value={s}>
-                    {infosStatutArticle[s].libelle}
-                  </option>
-                ))}
-              </select>
+                onChange={setStatutFiltre}
+                options={listeStatutsArticle.map((s) => ({
+                  valeur: s,
+                  libelle: infosStatutArticle[s].libelle,
+                }))}
+              />
             )}
           </div>
 

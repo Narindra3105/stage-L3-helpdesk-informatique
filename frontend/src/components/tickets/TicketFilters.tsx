@@ -1,4 +1,5 @@
-import { classeChamp } from '../../utils/styles';
+import FilterSelect from '../common/FilterSelect';
+import SearchInput from '../common/SearchInput';
 import type { Categorie, Priorite } from '../../types/referentiel';
 
 interface OptionTechnicien {
@@ -36,61 +37,35 @@ export default function TicketFilters({
   categories,
 }: TicketFiltersProps) {
   return (
-    <div className="flex flex-wrap gap-3">
-      <input
-        type="text"
-        value={recherche}
-        onChange={(e) => onRecherche(e.target.value)}
-        placeholder={placeholderRecherche}
-        aria-label={placeholderRecherche}
-        className={`${classeChamp} mt-0 w-full sm:w-72`}
+    <div className="flex flex-wrap items-center gap-3">
+      <SearchInput value={recherche} onChange={onRecherche} placeholder={placeholderRecherche} />
+
+      <FilterSelect
+        label="Priorité"
+        value={priorite}
+        onChange={onPriorite}
+        options={priorites.map((p) => ({ valeur: String(p.id), libelle: p.nom }))}
       />
 
-      <select
-        value={priorite}
-        onChange={(e) => onPriorite(e.target.value)}
-        aria-label="Filtrer par priorité"
-        className={`${classeChamp} mt-0 w-auto`}
-      >
-        <option value="">Toutes les priorités</option>
-        {priorites.map((p) => (
-          <option key={p.id} value={p.id}>
-            {p.nom}
-          </option>
-        ))}
-      </select>
-
       {categories && onCategorie && categorie !== undefined && (
-        <select
+        <FilterSelect
+          label="Catégorie"
           value={categorie}
-          onChange={(e) => onCategorie(e.target.value)}
-          aria-label="Filtrer par catégorie"
-          className={`${classeChamp} mt-0 w-auto`}
-        >
-          <option value="">Toutes les catégories</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.nom}
-            </option>
-          ))}
-        </select>
+          onChange={onCategorie}
+          options={categories.map((c) => ({ valeur: String(c.id), libelle: c.nom }))}
+        />
       )}
 
       {techniciens && onTechnicien && technicien !== undefined && (
-        <select
+        <FilterSelect
+          label="Technicien"
           value={technicien}
-          onChange={(e) => onTechnicien(e.target.value)}
-          aria-label="Filtrer par technicien"
-          className={`${classeChamp} mt-0 w-auto`}
-        >
-          <option value="">Tous les techniciens</option>
-          <option value="aucun">Non assigné</option>
-          {techniciens.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.nom}
-            </option>
-          ))}
-        </select>
+          onChange={onTechnicien}
+          options={[
+            { valeur: 'aucun', libelle: 'Non assigné' },
+            ...techniciens.map((t) => ({ valeur: String(t.id), libelle: t.nom })),
+          ]}
+        />
       )}
     </div>
   );

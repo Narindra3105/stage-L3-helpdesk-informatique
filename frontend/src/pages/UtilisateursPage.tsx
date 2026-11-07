@@ -3,7 +3,9 @@ import { getEquipes } from '../api/referentielService';
 import { getUtilisateurs, supprimerUtilisateur } from '../api/utilisateurService';
 import Avatar from '../components/common/Avatar';
 import Badge from '../components/common/Badge';
+import FilterSelect from '../components/common/FilterSelect';
 import Modal from '../components/common/Modal';
+import SearchInput from '../components/common/SearchInput';
 import ReinitialiserMdpForm from '../components/utilisateurs/ReinitialiserMdpForm';
 import UtilisateurForm from '../components/utilisateurs/UtilisateurForm';
 import { useAuth } from '../hooks/useAuth';
@@ -11,7 +13,6 @@ import { formatDateHeure } from '../utils/date';
 import { messageErreur } from '../utils/erreurs';
 import { initiales, nomComplet } from '../utils/format';
 import { libellesRole } from '../utils/roles';
-import { classeChamp } from '../utils/styles';
 import {
   couleursRole,
   infosStatutUtilisateur,
@@ -142,41 +143,27 @@ export default function UtilisateursPage() {
 
       {!loading && !erreur && (
         <>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <input
-              type="text"
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <SearchInput
               value={recherche}
-              onChange={(e) => setRecherche(e.target.value)}
+              onChange={setRecherche}
               placeholder="Rechercher par nom ou e-mail"
-              aria-label="Rechercher un utilisateur"
-              className={`${classeChamp} mt-0 w-full sm:w-72`}
             />
-            <select
+            <FilterSelect
+              label="Rôle"
               value={roleFiltre}
-              onChange={(e) => setRoleFiltre(e.target.value)}
-              aria-label="Filtrer par rôle"
-              className={`${classeChamp} mt-0 w-auto`}
-            >
-              <option value="">Tous les rôles</option>
-              {listeRoles.map((r) => (
-                <option key={r} value={r}>
-                  {libellesRole[r]}
-                </option>
-              ))}
-            </select>
-            <select
+              onChange={setRoleFiltre}
+              options={listeRoles.map((r) => ({ valeur: r, libelle: libellesRole[r] }))}
+            />
+            <FilterSelect
+              label="Statut"
               value={statutFiltre}
-              onChange={(e) => setStatutFiltre(e.target.value)}
-              aria-label="Filtrer par statut"
-              className={`${classeChamp} mt-0 w-auto`}
-            >
-              <option value="">Tous les statuts</option>
-              {listeStatutsUtilisateur.map((s) => (
-                <option key={s} value={s}>
-                  {infosStatutUtilisateur[s].libelle}
-                </option>
-              ))}
-            </select>
+              onChange={setStatutFiltre}
+              options={listeStatutsUtilisateur.map((s) => ({
+                valeur: s,
+                libelle: infosStatutUtilisateur[s].libelle,
+              }))}
+            />
           </div>
 
           {erreurAction && (
