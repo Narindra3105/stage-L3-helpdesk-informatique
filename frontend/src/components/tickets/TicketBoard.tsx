@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core';
+import Carrousel from '../common/Carrousel';
 import TicketColumn from './TicketColumn';
 import TicketCard from './TicketCard';
 import type { VarianteCarte } from './TicketCard';
@@ -49,7 +50,7 @@ export default function TicketBoard({
       onDragEnd={alaFin}
       onDragCancel={() => setActif(null)}
     >
-      <div className="flex gap-4 overflow-x-auto pb-4">
+      <Carrousel>
         {statuts.map((statut) => {
           const ticketsColonne = tickets.filter((t) => t.statut_id === statut.id);
           return (
@@ -65,7 +66,7 @@ export default function TicketBoard({
             </TicketColumn>
           );
         })}
-      </div>
+      </Carrousel>
 
       <DragOverlay>{actif ? <TicketCard ticket={actif} variante={variante} /> : null}</DragOverlay>
     </DndContext>

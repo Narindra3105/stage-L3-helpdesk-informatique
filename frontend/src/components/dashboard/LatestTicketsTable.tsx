@@ -14,7 +14,7 @@ export default function LatestTicketsTable({ tickets }: LatestTicketsTableProps)
       {tickets.length === 0 ? (
         <p className="mt-4 text-sm text-slate-500">Aucun ticket pour le moment.</p>
       ) : (
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 scroll-invisible overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">

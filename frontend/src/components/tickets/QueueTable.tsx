@@ -12,7 +12,7 @@ interface QueueTableProps {
 
 export default function QueueTable({ tickets, enCoursId, onPrendre }: QueueTableProps) {
   return (
-    <div className="overflow-x-auto">
+    <div className="scroll-invisible overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">

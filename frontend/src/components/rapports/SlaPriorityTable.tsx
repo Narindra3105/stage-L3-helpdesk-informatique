@@ -12,7 +12,7 @@ export default function SlaPriorityTable({ priorites }: SlaPriorityTableProps) {
     <div className="rounded-xl border border-slate-200 bg-white p-5">
       <h2 className="text-base font-semibold text-slate-900">Par priorité</h2>
 
-      <div className="mt-4 overflow-x-auto">
+      <div className="mt-4 scroll-invisible overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">

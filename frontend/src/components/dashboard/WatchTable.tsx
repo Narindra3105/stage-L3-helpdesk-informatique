@@ -11,7 +11,7 @@ interface WatchTableProps {
 
 export default function WatchTable({ tickets }: WatchTableProps) {
   return (
-    <div className="overflow-x-auto">
+    <div className="scroll-invisible overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">

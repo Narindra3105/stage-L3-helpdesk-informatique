@@ -34,7 +34,7 @@ export default function Modal({ titre, onFermer, largeur = 'md', children }: Mod
         role="dialog"
         aria-modal="true"
         aria-label={titre}
-        className={`max-h-full w-full overflow-y-auto rounded-2xl bg-white p-6 shadow-xl ${largeurs[largeur]}`}
+        className={`scroll-invisible max-h-full w-full overflow-y-auto rounded-2xl bg-white p-6 shadow-xl ${largeurs[largeur]}`}
       >
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-slate-900">{titre}</h2>

@@ -101,7 +101,7 @@ export default function PrioritesSection({ onModification }: PrioritesSectionPro
       )}
 
       {triees.length > 0 && (
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 scroll-invisible overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
