@@ -14,7 +14,7 @@ export default function SearchInput({ value, onChange, placeholder }: SearchInpu
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
       aria-label={placeholder}
-      className={`${classeFiltreBase} ${bordureFiltre} w-full text-slate-700 placeholder:text-slate-500 sm:w-80`}
+      className={`${classeFiltreBase} ${bordureFiltre} w-full text-slate-700 placeholder:text-slate-500 sm:w-96`}
     />
   );
 }
