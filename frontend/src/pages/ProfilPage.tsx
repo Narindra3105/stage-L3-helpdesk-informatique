@@ -7,7 +7,13 @@ import ProfilInfosForm from '../components/profil/ProfilInfosForm';
 import { useAuth } from '../hooks/useAuth';
 import { messageErreur } from '../utils/erreurs';
 import type { Equipe } from '../types/referentiel';
-import type { Utilisateur } from '../types/user';
+import type { Role, Utilisateur } from '../types/user';
+
+const sousTitres: Record<Role, string> = {
+  admin: 'Vos informations et paramètres de compte',
+  technicien: 'Vos informations et votre disponibilité',
+  demandeur: 'Vos informations et préférences',
+};
 
 export default function ProfilPage() {
   const { mettreAJourUtilisateur } = useAuth();
@@ -46,7 +52,9 @@ export default function ProfilPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold text-slate-900">Mon profil</h1>
-      <p className="mt-1 text-sm text-slate-500">Vos informations et paramètres de compte</p>
+      <p className="mt-1 text-sm text-slate-500">
+        {profil ? sousTitres[profil.role] : 'Vos informations et paramètres de compte'}
+      </p>
 
       {loading && <p className="mt-8 text-slate-500">Chargement...</p>}
 
@@ -55,7 +63,7 @@ export default function ProfilPage() {
       )}
 
       {profil && (
-        <div className="mt-6 grid max-w-3xl gap-6">
+        <div className="mt-6 grid items-start gap-6 xl:grid-cols-2">
           <ProfilInfosForm
             profil={profil}
             equipeNom={equipeNom}
@@ -63,14 +71,16 @@ export default function ProfilPage() {
             onSucces={apresModification}
           />
 
-          {profil.role === 'technicien' && (
-            <DisponibiliteCard profil={profil} onChange={apresModification} />
-          )}
+          <div className="space-y-6">
+            {profil.role === 'technicien' && (
+              <DisponibiliteCard profil={profil} onChange={apresModification} />
+            )}
 
-          <MotDePasseForm
-            replie={profil.role === 'demandeur'}
-            derniereConnexion={profil.role === 'demandeur' ? profil.derniere_activite : undefined}
-          />
+            <MotDePasseForm
+              replie={profil.role === 'demandeur'}
+              derniereConnexion={profil.role === 'demandeur' ? profil.derniere_activite : undefined}
+            />
+          </div>
         </div>
       )}
     </div>

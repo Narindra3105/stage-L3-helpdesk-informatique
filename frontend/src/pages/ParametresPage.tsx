@@ -11,13 +11,17 @@ export default function ParametresPage() {
     <div>
       <h1 className="text-2xl font-bold text-slate-900">Paramètres</h1>
       <p className="mt-1 text-sm text-slate-500">
-        Priorités, délais SLA, statuts et catégories
+        Délais SLA, priorités, statuts et catégories
       </p>
 
       <div className="mt-6 space-y-6">
-        <PrioritesSection onModification={() => setVersionPriorites((v) => v + 1)} />
         <SlaSection key={versionPriorites} />
-        <StatutsSection />
+
+        <div className="grid gap-6 xl:grid-cols-2">
+          <PrioritesSection onModification={() => setVersionPriorites((v) => v + 1)} />
+          <StatutsSection />
+        </div>
+
         <CategoriesSection />
       </div>
     </div>
