@@ -1,0 +1,34 @@
+@startuml CU8_ClassesConception
+!include style.puml
+class PageParametres <<vue>> {
+  +afficherPrioritesEtSla()
+  +enregistrerPriorite(nom, niveauOrdre, couleur)
+  +supprimerPriorite(priorite)
+  +definirSla(priorite, equipe, delais)
+}
+class PrioriteController <<controleur>> {
+  +enregistrer(donnees)
+  +supprimer(priorite)
+}
+class SlaController <<controleur>> {
+  +definir(priorite, equipe, delais)
+}
+class Priorite <<entite>> {
+  -nom : String
+  -niveauOrdre : int
+  -couleur : String
+}
+class Sla <<entite>> {
+  -delaiPremiereReponseMin : int
+  -delaiResolutionMin : int
+}
+class Equipe <<entite>> {
+  -nom : String
+}
+PageParametres --> PrioriteController
+PageParametres --> SlaController
+PrioriteController --> Priorite
+SlaController --> Sla
+Priorite -- Sla
+Equipe -- Sla
+@enduml

@@ -1,0 +1,40 @@
+@startuml DiagrammeDeploiement
+skinparam linetype polyline
+skinparam nodesep 90
+skinparam ranksep 110
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowFontSize 11
+skinparam node {
+  BackgroundColor #8dc6fcec
+  BorderColor #444444
+}
+skinparam artifact {
+  BackgroundColor #FFFFFF
+  BorderColor #444444
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #444444
+}
+left to right direction
+
+node "Poste client" as CLIENT {
+  artifact "Navigateur web\n(Chrome, Firefox, Edge)" as NAV
+}
+
+node "Serveur d'application\n(Node.js)" as APP {
+  artifact "Application React\n(fichiers statiques)" as FRONT
+  artifact "API REST Express\n(port 5000)" as API
+}
+
+node "Serveur de base de données" as BDD {
+  database "MySQL\nhelpdesk_db" as DB
+}
+
+NAV --> FRONT : HTTP(S)
+NAV --> API : HTTP(S) / JSON
+API --> DB : TCP 3306\n(mysql2)
+@enduml

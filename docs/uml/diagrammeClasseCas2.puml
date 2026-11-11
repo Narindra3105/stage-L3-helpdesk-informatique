@@ -1,0 +1,35 @@
+@startuml CU2_ClassesConception
+!include style.puml
+class PageCreationTicket <<vue>> {
+  +afficherFormulaire(priorites)
+  +soumettreTicket(sujet, description, priorite)
+  +afficherConfirmation(numero)
+  +afficherErreur(champs)
+}
+class TicketController <<controleur>> {
+  +creer(sujet, description, priorite)
+  +validerDonnees()
+}
+class Ticket <<entite>> {
+  -numero : String
+  -sujet : String
+  -description : String
+  -dateCreation : Date
+  -dateLimiteReponse : Date
+}
+class Priorite <<entite>> {
+  -nom : String
+  -niveauOrdre : int
+}
+class Sla <<entite>> {
+  +calculerEcheance(dateCreation) : Date
+}
+class Utilisateur <<entite>> {
+  -nom : String
+}
+PageCreationTicket --> TicketController
+TicketController --> Ticket
+Ticket -- Priorite
+Ticket -- Sla
+Ticket -- Utilisateur
+@enduml

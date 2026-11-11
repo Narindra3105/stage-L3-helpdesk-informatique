@@ -1,0 +1,35 @@
+@startuml CU4_ClassesConception
+!include style.puml
+class PageTicketsEquipe <<vue>> {
+  +afficherListe()
+  +filtrer(statut, priorite, technicien, retard)
+  +afficherAucunResultat()
+}
+class TicketController <<controleur>> {
+  +listerParEquipe(equipe, filtres)
+}
+class Ticket <<entite>> {
+  -numero : String
+  -sujet : String
+  +estEnRetard() : boolean
+}
+class Equipe <<entite>> {
+  -nom : String
+}
+class Statut <<entite>> {
+  -nom : String
+  -estFinal : boolean
+}
+class Priorite <<entite>> {
+  -nom : String
+}
+class Utilisateur <<entite>> {
+  -nom : String
+}
+PageTicketsEquipe --> TicketController
+TicketController --> Ticket
+Ticket -- Equipe
+Ticket -- Statut
+Ticket -- Priorite
+Ticket -- Utilisateur
+@enduml

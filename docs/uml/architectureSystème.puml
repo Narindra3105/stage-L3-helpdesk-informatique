@@ -1,0 +1,37 @@
+@startuml Architecture3Tiers
+skinparam linetype polyline
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowFontSize 11
+skinparam rectangle {
+  BackgroundColor #8dc6fcec
+  BorderColor #444444
+}
+skinparam package {
+  BorderColor #444444
+}
+skinparam database {
+  BackgroundColor #8dc6fcec
+  BorderColor #444444
+}
+left to right direction
+
+rectangle "Couche présentation (Vue)\nNavigateur : React + TypeScript" as P
+
+package "Couche métier : serveur Express" {
+  rectangle "Routes" as R
+  rectangle "Middlewares\n(authentification, rôles, validation)" as M
+  rectangle "Contrôleurs" as C
+  rectangle "Modèles" as MO
+}
+
+database "Couche données\nMySQL" as DB
+
+P --> R : requêtes HTTP / JSON
+R --> M
+M --> C
+C --> MO
+MO --> DB : SQL
+@enduml

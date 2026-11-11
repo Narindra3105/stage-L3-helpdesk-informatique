@@ -1,0 +1,47 @@
+@startuml CU6_ClassesConception
+!include style.puml
+class PageTraitementTicket <<vue>> {
+  +afficherDetail(ticket)
+  +changerStatut(statut)
+  +ajouterCommentaire(contenu, type)
+  +changerPriorite(priorite)
+  +resoudre()
+  +cloturer()
+}
+class TicketController <<controleur>> {
+  +changerStatut(ticket, statut)
+  +changerPriorite(ticket, priorite)
+  +resoudre(ticket)
+  +cloturer(ticket)
+}
+class CommentaireController <<controleur>> {
+  +ajouter(ticket, contenu, type)
+}
+class Ticket <<entite>> {
+  -dateResolution : Date
+  +changerStatut(statut)
+  +changerPriorite(priorite)
+  +cloturer()
+}
+class Commentaire <<entite>> {
+  -contenu : String
+  -type : TypeCommentaire
+}
+class Statut <<entite>> {
+  -nom : String
+}
+class Priorite <<entite>> {
+  -nom : String
+}
+class Sla <<entite>> {
+  +calculerEcheance(dateCreation) : Date
+}
+PageTraitementTicket --> TicketController
+PageTraitementTicket --> CommentaireController
+TicketController --> Ticket
+CommentaireController --> Commentaire
+Ticket -- Commentaire
+Ticket -- Statut
+Ticket -- Priorite
+Ticket -- Sla
+@enduml

@@ -1,0 +1,72 @@
+@startuml DiagrammePaquetage
+skinparam linetype ortho
+skinparam nodesep 70
+skinparam ranksep 90
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam package {
+  BackgroundColor #8dc6fcec
+  BorderColor #444444
+  ArrowColor #333333
+}
+skinparam database {
+  BackgroundColor #8dc6fcec
+  BorderColor #444444
+}
+
+package "Frontend (React + TypeScript)" as FE #FFFFFF {
+  package "routes" as FRoutes {
+  }
+  package "pages" as FPages {
+  }
+  package "components" as FComp {
+  }
+  package "context" as FCtx {
+  }
+  package "services" as FServ {
+  }
+  package "types" as FTypes {
+  }
+}
+
+package "Backend (Express)" as BE #FFFFFF {
+  package "routes" as BRoutes {
+  }
+  package "middlewares" as BMid {
+  }
+  package "validators" as BVal {
+  }
+  package "controllers" as BCtrl {
+  }
+  package "models" as BMod {
+  }
+  package "utils" as BUtil {
+  }
+  package "config" as BConf {
+  }
+}
+
+database "MySQL" as DB
+
+FRoutes ..> FPages
+FRoutes ..> FCtx
+FPages ..> FComp
+FPages ..> FCtx
+FPages ..> FServ
+FComp ..> FTypes
+FCtx ..> FServ
+FServ ..> FTypes
+
+FServ ..> BRoutes
+
+BRoutes ..> BMid
+BRoutes ..> BVal
+BRoutes ..> BCtrl
+BCtrl ..> BMod
+BCtrl ..> BUtil
+BMid ..> BUtil
+BMod ..> BConf
+BConf ..> DB
+@enduml

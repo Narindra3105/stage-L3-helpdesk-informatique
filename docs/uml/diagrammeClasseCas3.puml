@@ -1,0 +1,35 @@
+@startuml CU3_ClassesConception
+!include style.puml
+class PageMesTickets <<vue>> {
+  +afficherListe()
+  +afficherDetail(ticket)
+  +ajouterCommentaire(contenu)
+  +demanderReouverture()
+}
+class TicketController <<controleur>> {
+  +listerParDemandeur(utilisateur)
+  +obtenirDetail(numero)
+  +rouvrir(ticket)
+}
+class CommentaireController <<controleur>> {
+  +ajouter(ticket, contenu)
+}
+class Ticket <<entite>> {
+  -numero : String
+  -sujet : String
+  +rouvrir()
+}
+class Commentaire <<entite>> {
+  -contenu : String
+  -type : TypeCommentaire
+}
+class Utilisateur <<entite>> {
+  -nom : String
+}
+PageMesTickets --> TicketController
+PageMesTickets --> CommentaireController
+TicketController --> Ticket
+CommentaireController --> Commentaire
+Ticket -- Commentaire
+Ticket -- Utilisateur
+@enduml

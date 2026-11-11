@@ -1,0 +1,16 @@
+skinparam linetype ortho
+skinparam nodesep 80
+skinparam ranksep 90
+skinparam dpi 200
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam class {
+  BorderColor #444444
+  ArrowColor #333333
+  BackgroundColor #8dc6fcec
+}
+hide circle
+hide empty members

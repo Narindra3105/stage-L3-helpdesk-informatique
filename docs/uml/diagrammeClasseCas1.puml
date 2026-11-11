@@ -1,0 +1,21 @@
+@startuml CU1_ClassesConception
+!include style.puml
+class PageConnexion <<vue>> {
+  +afficherFormulaire()
+  +soumettreIdentifiants(email, mdp)
+  +afficherErreur(message)
+}
+class AuthController <<controleur>> {
+  +login(email, mdp)
+  +verifierCompteActif(utilisateur)
+}
+class Utilisateur <<entite>> {
+  -email : String
+  -mdp : String
+  -role : Role
+  -actif : boolean
+  +authentifier(email, mdp) : boolean
+}
+PageConnexion --> AuthController
+AuthController --> Utilisateur
+@enduml

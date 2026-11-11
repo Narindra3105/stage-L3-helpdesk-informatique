@@ -1,0 +1,27 @@
+@startuml CU5_ClassesConception
+!include style.puml
+class ModaleAssignation <<vue>> {
+  +afficherTechniciens(liste)
+  +choisirTechnicien(technicien)
+  +afficherConfirmation()
+}
+class TicketController <<controleur>> {
+  +assigner(ticket, technicien)
+}
+class Ticket <<entite>> {
+  -numero : String
+  +assigner(technicien)
+}
+class Equipe <<entite>> {
+  +listerMembres() : List
+}
+class Utilisateur <<entite>> {
+  -nom : String
+  -actif : boolean
+}
+ModaleAssignation --> TicketController
+TicketController --> Ticket
+TicketController --> Equipe
+Ticket -- Utilisateur
+Equipe -- Utilisateur
+@enduml

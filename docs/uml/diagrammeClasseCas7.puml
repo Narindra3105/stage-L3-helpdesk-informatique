@@ -1,0 +1,37 @@
+@startuml CU7_ClassesConception
+!include style.puml
+class PageAdministration <<vue>> {
+  +afficherUtilisateursEtEquipes()
+  +creerUtilisateur(nom, prenom, email, role)
+  +affecterEquipe(utilisateur, equipe)
+  +changerEtatCompte(utilisateur, actif)
+  +creerEquipe(nom, description)
+  +supprimerEquipe(equipe)
+}
+class UtilisateurController <<controleur>> {
+  +creer(donnees)
+  +affecterEquipe(utilisateur, equipe)
+  +changerEtat(utilisateur, actif)
+}
+class EquipeController <<controleur>> {
+  +creer(nom, description)
+  +supprimer(equipe)
+}
+class Utilisateur <<entite>> {
+  -email : String
+  -role : Role
+  -actif : boolean
+  +activer()
+  +desactiver()
+}
+class Equipe <<entite>> {
+  -nom : String
+  +ajouterMembre(u)
+  +retirerMembre(u)
+}
+PageAdministration --> UtilisateurController
+PageAdministration --> EquipeController
+UtilisateurController --> Utilisateur
+EquipeController --> Equipe
+Equipe -- Utilisateur
+@enduml
