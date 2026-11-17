@@ -118,7 +118,7 @@ export default function CategoriesSection() {
               maxLength={100}
               placeholder="Nouvelle catégorie"
               aria-label="Nouvelle catégorie"
-              className="w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+              className="w-full max-w-xs rounded-xl border border-indigo-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
             />
             <button
               type="submit"

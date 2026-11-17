@@ -62,7 +62,7 @@ export default function CommentForm({
             ? 'Répondre au demandeur ou ajouter une note interne…'
             : 'Écrivez votre message…'
         }
-        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+        className="mt-1 w-full rounded-xl border border-indigo-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
       />
 
       {variante === 'boutons' ? (

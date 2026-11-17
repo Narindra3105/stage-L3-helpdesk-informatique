@@ -91,7 +91,7 @@ export default function CommentItem({
               onChange={(e) => setTexte(e.target.value)}
               rows={3}
               maxLength={5000}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+              className="w-full rounded-xl border border-indigo-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
             />
             <div className="mt-2 flex gap-2">
               <button
