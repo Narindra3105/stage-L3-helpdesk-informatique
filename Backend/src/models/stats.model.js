@@ -66,7 +66,7 @@ const getDerniersTickets = async () => {
   const [rows] = await pool.query(`
     SELECT t.id, t.numero, t.sujet,
            p.nom AS priorite_nom,
-           s.nom AS statut_nom,
+           s.nom AS statut_nom, s.code AS statut_code,
            u.nom AS technicien_nom, u.prenom AS technicien_prenom
     FROM ticket t
     JOIN priorite p ON p.id = t.priorite_id

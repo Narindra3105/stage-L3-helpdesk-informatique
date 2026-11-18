@@ -8,7 +8,7 @@ const SELECT_TICKET = `
            t.equipe_id, e.nom AS equipe_nom,
            t.priorite_id, p.nom AS priorite_nom, p.couleur AS priorite_couleur,
            t.categorie_id, cat.nom AS categorie_nom,
-           t.statut_id, s.nom AS statut_nom, s.est_final,
+           t.statut_id, s.nom AS statut_nom, s.code AS statut_code, s.est_final,
            t.sla_id, t.date_creation, t.date_limite_reponse, t.date_limite_resolution,
            t.date_premiere_reponse, t.date_resolution, t.reouvert, t.nb_reouvertures
     FROM ticket t
