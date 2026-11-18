@@ -32,7 +32,7 @@ export const useDeplacementTickets = ({
     setTickets((prev) =>
       prev.map((t) =>
         t.id === ticketId
-          ? { ...t, statut_id: statut.id, statut_nom: statut.nom, est_final: statut.est_final }
+          ? { ...t, statut_id: statut.id, statut_nom: statut.nom, statut_code: statut.code, est_final: statut.est_final }
           : t
       )
     );

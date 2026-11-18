@@ -39,7 +39,7 @@ export default function LatestTicketsTable({ tickets }: LatestTicketsTableProps)
                       : 'Non assigné'}
                   </td>
                   <td className="py-3">
-                    <Badge couleur={couleurStatut(t.statut_nom)}>{t.statut_nom}</Badge>
+                    <Badge couleur={couleurStatut(t.statut_code)}>{t.statut_nom}</Badge>
                   </td>
                 </tr>
               ))}

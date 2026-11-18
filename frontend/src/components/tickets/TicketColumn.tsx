@@ -31,7 +31,7 @@ export default function TicketColumn({ statut, nombre, children }: TicketColumnP
     id: `statut-${statut.id}`,
     data: { statutId: statut.id },
   });
-  const couleur = couleurStatut(statut.nom);
+  const couleur = couleurStatut(statut.code);
 
   return (
     <div

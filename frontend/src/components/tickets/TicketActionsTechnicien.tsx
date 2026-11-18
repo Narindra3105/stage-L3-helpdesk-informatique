@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
 import Modal from '../common/Modal';
 import TransfertForm from './TransfertForm';
-import { trouverStatutParNom } from '../../utils/statuts';
+import { trouverStatutParCode } from '../../utils/statuts';
 import type { Statut } from '../../types/referentiel';
 import type { Ticket } from '../../types/ticket';
 
@@ -36,9 +36,9 @@ export default function TicketActionsTechnicien({
     return null;
   }
 
-  const statutEnCours = trouverStatutParNom(statuts, 'en cours');
-  const statutAttente = trouverStatutParNom(statuts, 'en attente');
-  const statutResolu = trouverStatutParNom(statuts, 'résolu');
+  const statutEnCours = trouverStatutParCode(statuts, 'en_cours');
+  const statutAttente = trouverStatutParCode(statuts, 'en_attente');
+  const statutResolu = trouverStatutParCode(statuts, 'resolu');
   const estMoi = ticket.technicien_id === user.id;
 
   const renduActions = () => {

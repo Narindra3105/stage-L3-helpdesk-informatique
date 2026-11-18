@@ -1,28 +1,28 @@
 import { format, isSameMonth, isToday, isYesterday } from 'date-fns';
 import type { CouleurBadge } from '../components/common/Badge';
+import type { CodeStatut } from '../types/referentiel';
 import type { Ticket } from '../types/ticket';
 import { couleurStatut } from './badges';
 
 export type GroupeTicket = 'envoyes' | 'traitement' | 'resolus';
 
-export const libelleNomStatut = (nom: string): string =>
-  nom.toLowerCase() === 'en attente' ? 'En attente de vous' : nom;
+export const libelleStatut = (statut: { nom: string; code: CodeStatut | null }): string =>
+  statut.code === 'en_attente' ? 'En attente de vous' : statut.nom;
 
 export const estEnAttenteDeReponse = (ticket: Ticket): boolean =>
-  ticket.statut_nom.toLowerCase() === 'en attente';
+  ticket.statut_code === 'en_attente';
 
 export const libelleStatutDemandeur = (ticket: Ticket): string =>
-  libelleNomStatut(ticket.statut_nom);
+  libelleStatut({ nom: ticket.statut_nom, code: ticket.statut_code });
 
 export const couleurStatutDemandeur = (ticket: Ticket): CouleurBadge =>
-  estEnAttenteDeReponse(ticket) ? 'orange' : couleurStatut(ticket.statut_nom);
+  estEnAttenteDeReponse(ticket) ? 'orange' : couleurStatut(ticket.statut_code);
 
 export const groupeTicket = (ticket: Ticket): GroupeTicket => {
   if (ticket.est_final) {
     return 'resolus';
   }
-  const nom = ticket.statut_nom.toLowerCase();
-  return nom === 'ouvert' || nom === 'nouveau' ? 'envoyes' : 'traitement';
+  return ticket.statut_code === 'ouvert' ? 'envoyes' : 'traitement';
 };
 
 export const dateCourte = (valeur: string): string => {

@@ -1,4 +1,5 @@
 import type { StatutUtilisateur } from './user';
+import type { CodeStatut } from './referentiel';
 
 export interface ResumeStats {
   tickets_ouverts: number;
@@ -21,6 +22,7 @@ export interface DernierTicket {
   sujet: string;
   priorite_nom: string;
   statut_nom: string;
+  statut_code: CodeStatut | null;
   technicien_nom: string | null;
   technicien_prenom: string | null;
 }

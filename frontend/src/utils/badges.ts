@@ -1,4 +1,5 @@
 import type { CouleurBadge } from '../components/common/Badge';
+import type { CodeStatut } from '../types/referentiel';
 
 export const couleurPriorite = (nom: string): CouleurBadge => {
   switch (nom.toLowerCase()) {
@@ -16,16 +17,15 @@ export const couleurPriorite = (nom: string): CouleurBadge => {
   }
 };
 
-export const couleurStatut = (nom: string): CouleurBadge => {
-  switch (nom.toLowerCase()) {
+export const couleurStatut = (code: CodeStatut | null): CouleurBadge => {
+  switch (code) {
     case 'ouvert':
-    case 'nouveau':
       return 'bleu';
-    case 'en cours':
+    case 'en_cours':
       return 'orange';
-    case 'résolu':
+    case 'resolu':
       return 'vert';
-    case 'en attente':
+    case 'en_attente':
     case 'clos':
       return 'gris';
     default:

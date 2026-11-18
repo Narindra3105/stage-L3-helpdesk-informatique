@@ -1,3 +1,5 @@
+import type { CodeStatut } from './referentiel';
+
 export interface Ticket {
   id: number;
   numero: string;
@@ -17,6 +19,7 @@ export interface Ticket {
   categorie_nom: string | null;
   statut_id: number;
   statut_nom: string;
+  statut_code: CodeStatut | null;
   est_final: number;
   sla_id: number | null;
   date_creation: string;

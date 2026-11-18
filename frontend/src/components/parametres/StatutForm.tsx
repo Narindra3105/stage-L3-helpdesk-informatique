@@ -1,12 +1,14 @@
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useEffect, useState } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
 import { creerStatut, modifierStatut } from '../../api/referentielService';
 import { erreursChamps, messageErreur } from '../../utils/erreurs';
+import { infosCodesStatut } from '../../utils/statuts';
 import { classeChamp, classeLabel } from '../../utils/styles';
 import type { Statut, StatutPayload } from '../../types/referentiel';
 
 interface FormulaireStatut {
   nom: string;
+  code: string;
   ordre: string;
   est_final: boolean;
 }
@@ -18,7 +20,7 @@ interface StatutFormProps {
   onAnnuler: () => void;
 }
 
-const champsConnus: string[] = ['nom', 'ordre', 'est_final'];
+const champsConnus: string[] = ['nom', 'code', 'ordre', 'est_final'];
 
 const estChampConnu = (champ: string): champ is keyof FormulaireStatut => {
   return champsConnus.includes(champ);
@@ -40,22 +42,36 @@ export default function StatutForm({ statut, ordreSuggere, onSucces, onAnnuler }
     register,
     handleSubmit,
     setError,
+    setValue,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<FormulaireStatut>({
     defaultValues: {
       nom: statut ? statut.nom : '',
+      code: statut && statut.code ? statut.code : '',
       ordre: statut ? String(statut.ordre) : String(ordreSuggere),
       est_final: statut ? Boolean(statut.est_final) : false,
     },
   });
 
+  const codeChoisi = useWatch({ control, name: 'code' });
+  const infosCode = infosCodesStatut.find((i) => i.code === codeChoisi);
+
+  useEffect(() => {
+    if (infosCode) {
+      setValue('est_final', infosCode.final);
+    }
+  }, [infosCode, setValue]);
+
   const onSubmit = async (data: FormulaireStatut) => {
     setErreur(null);
 
+    const infos = infosCodesStatut.find((i) => i.code === data.code);
     const payload: StatutPayload = {
       nom: data.nom.trim(),
+      code: infos ? infos.code : null,
       ordre: Number(data.ordre),
-      est_final: data.est_final,
+      est_final: infos ? infos.final : data.est_final,
     };
 
     try {
@@ -103,6 +119,25 @@ export default function StatutForm({ statut, ordreSuggere, onSucces, onAnnuler }
       </div>
 
       <div>
+        <label htmlFor="code" className={classeLabel}>
+          Rôle dans l'application
+        </label>
+        <select id="code" className={classeChamp} {...register('code')}>
+          <option value="">Aucun rôle</option>
+          {infosCodesStatut.map((i) => (
+            <option key={i.code} value={i.code}>
+              {i.libelle}
+            </option>
+          ))}
+        </select>
+        {errors.code && <p className="mt-1 text-sm text-red-600">{errors.code.message}</p>}
+        <p className="mt-1 text-xs text-slate-500">
+          Le rôle permet à l'application de reconnaître ce statut même si vous le renommez
+          (boutons du technicien, couleurs, colonnes du demandeur). Un seul statut par rôle.
+        </p>
+      </div>
+
+      <div>
         <label htmlFor="ordre" className={classeLabel}>
           Ordre
         </label>
@@ -121,11 +156,18 @@ export default function StatutForm({ statut, ordreSuggere, onSucces, onAnnuler }
       </div>
 
       <label className="flex items-start gap-2 text-sm text-slate-700">
-        <input type="checkbox" className="mt-0.5" {...register('est_final')} />
+        <input
+          type="checkbox"
+          className="mt-0.5"
+          disabled={infosCode !== undefined}
+          {...register('est_final')}
+        />
         <span>
           Statut final
           <span className="block text-xs text-slate-500">
-            Un ticket dans ce statut est considéré comme terminé (date de résolution enregistrée).
+            {infosCode
+              ? 'Défini par le rôle choisi.'
+              : 'Un ticket dans ce statut est considéré comme terminé (date de résolution enregistrée).'}
           </span>
         </span>
       </label>
@@ -141,14 +183,14 @@ export default function StatutForm({ statut, ordreSuggere, onSucces, onAnnuler }
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+          className="rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
         >
           {isSubmitting ? 'Enregistrement...' : edition ? 'Enregistrer' : 'Créer le statut'}
         </button>
         <button
           type="button"
           onClick={onAnnuler}
-          className="rounded-xl border border-indigo-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-indigo-200 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
         >
           Annuler
         </button>

@@ -6,7 +6,7 @@ import Modal from '../components/common/Modal';
 import CarteTicketDemandeur from '../components/tickets/CarteTicketDemandeur';
 import FiltresDemandeur from '../components/tickets/FiltresDemandeur';
 import NouveauTicketDemandeurForm from '../components/tickets/NouveauTicketDemandeurForm';
-import { groupeTicket, libelleNomStatut } from '../utils/demandeur';
+import { groupeTicket, libelleStatut } from '../utils/demandeur';
 import type { GroupeTicket } from '../utils/demandeur';
 import { messageErreur } from '../utils/erreurs';
 import type { Priorite, Statut } from '../types/referentiel';
@@ -75,7 +75,7 @@ export default function MesTicketsDemandeurPage() {
 
   const optionsStatuts = statuts.map((s) => ({
     valeur: String(s.id),
-    libelle: libelleNomStatut(s.nom),
+    libelle: libelleStatut(s),
   }));
 
   const optionsPriorites = priorites.map((p) => ({

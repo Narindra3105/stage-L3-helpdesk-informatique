@@ -1,12 +1,16 @@
+export type CodeStatut = 'ouvert' | 'en_cours' | 'en_attente' | 'resolu' | 'clos';
+
 export interface Statut {
   id: number;
   nom: string;
+  code: CodeStatut | null;
   ordre: number;
   est_final: number;
 }
 
 export interface StatutPayload {
   nom: string;
+  code: CodeStatut | null;
   ordre: number;
   est_final: boolean;
 }

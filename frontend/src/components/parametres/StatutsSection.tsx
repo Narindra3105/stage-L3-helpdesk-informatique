@@ -5,6 +5,7 @@ import Modal from '../common/Modal';
 import StatutForm from './StatutForm';
 import { couleurStatut } from '../../utils/badges';
 import { messageErreur } from '../../utils/erreurs';
+import { infosCodesStatut } from '../../utils/statuts';
 import type { Statut } from '../../types/referentiel';
 
 type EtatModal = { mode: 'creation' } | { mode: 'edition'; statut: Statut } | null;
@@ -65,7 +66,7 @@ export default function StatutsSection() {
           <h2 className="text-base font-semibold text-slate-900">Statuts</h2>
           <p className="mt-1 text-sm text-slate-500">
             Chaque statut est une colonne du tableau des tickets. Un statut utilisé par des tickets
-            ne peut pas être supprimé.
+            ou qui porte un rôle ne peut pas être supprimé.
           </p>
         </div>
         <button
@@ -91,49 +92,60 @@ export default function StatutsSection() {
       )}
 
       {tries.length > 0 && (
-        <div className="mt-4 scroll-invisible overflow-x-auto">
+        <div className="scroll-invisible mt-4 overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
                 <th className="pb-2 pr-4 font-medium">Ordre</th>
                 <th className="pb-2 pr-4 font-medium">Statut</th>
+                <th className="pb-2 pr-4 font-medium">Rôle</th>
                 <th className="pb-2 pr-4 font-medium">Type</th>
                 <th className="pb-2 font-medium" />
               </tr>
             </thead>
             <tbody>
-              {tries.map((statut) => (
-                <tr key={statut.id} className="border-b border-slate-100 last:border-0">
-                  <td className="py-3 pr-4 text-slate-700">{statut.ordre}</td>
-                  <td className="py-3 pr-4">
-                    <Badge couleur={couleurStatut(statut.nom)}>{statut.nom}</Badge>
-                    {statut.id === idInitial && (
-                      <span className="ml-2 text-xs text-slate-400">statut initial</span>
-                    )}
-                  </td>
-                  <td className="py-3 pr-4">
-                    {statut.est_final ? (
-                      <Badge couleur="vert">Final</Badge>
-                    ) : (
-                      <span className="text-slate-500">Non final</span>
-                    )}
-                  </td>
-                  <td className="py-3 text-right">
-                    <button
-                      onClick={() => setModal({ mode: 'edition', statut })}
-                      className="mr-3 text-xs font-medium text-blue-700 hover:underline"
-                    >
-                      Modifier
-                    </button>
-                    <button
-                      onClick={() => supprimer(statut)}
-                      className="text-xs font-medium text-red-600 hover:underline"
-                    >
-                      Supprimer
-                    </button>
-                  </td>
-                </tr>
-              ))}
+              {tries.map((statut) => {
+                const role = infosCodesStatut.find((i) => i.code === statut.code);
+                return (
+                  <tr key={statut.id} className="border-b border-slate-100 last:border-0">
+                    <td className="py-3 pr-4 text-slate-700">{statut.ordre}</td>
+                    <td className="py-3 pr-4">
+                      <Badge couleur={couleurStatut(statut.code)}>{statut.nom}</Badge>
+                      {statut.id === idInitial && (
+                        <span className="ml-2 text-xs text-slate-400">statut initial</span>
+                      )}
+                    </td>
+                    <td className="py-3 pr-4 text-slate-600">{role ? role.libelle : '—'}</td>
+                    <td className="py-3 pr-4">
+                      {statut.est_final ? (
+                        <Badge couleur="vert">Final</Badge>
+                      ) : (
+                        <span className="text-slate-500">Non final</span>
+                      )}
+                    </td>
+                    <td className="whitespace-nowrap py-3 text-right">
+                      <button
+                        onClick={() => setModal({ mode: 'edition', statut })}
+                        className="mr-3 text-xs font-medium text-blue-700 hover:underline"
+                      >
+                        Modifier
+                      </button>
+                      <button
+                        onClick={() => supprimer(statut)}
+                        disabled={statut.code !== null}
+                        title={
+                          statut.code !== null
+                            ? "Ce statut a un rôle : retirez-le d'abord"
+                            : undefined
+                        }
+                        className="text-xs font-medium text-red-600 hover:underline disabled:cursor-not-allowed disabled:text-slate-300 disabled:no-underline"
+                      >
+                        Supprimer
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

@@ -40,7 +40,7 @@ export default function WatchTable({ tickets }: WatchTableProps) {
                   <PriorityBadge nom={ticket.priorite_nom} couleur={ticket.priorite_couleur} />
                 </td>
                 <td className="py-3 pr-4">
-                  <Badge couleur={couleurStatut(ticket.statut_nom)}>{ticket.statut_nom}</Badge>
+                  <Badge couleur={couleurStatut(ticket.statut_code)}>{ticket.statut_nom}</Badge>
                 </td>
                 <td
                   className={`whitespace-nowrap py-3 ${

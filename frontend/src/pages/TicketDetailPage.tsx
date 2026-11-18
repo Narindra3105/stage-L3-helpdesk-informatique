@@ -131,7 +131,7 @@ export default function TicketDetailPage() {
     );
   }
 
-  const statutResolu = statuts.find((s) => s.nom.toLowerCase() === 'résolu');
+  const statutResolu = statuts.find((s) => s.code === 'resolu');
   const techniciensActifs = utilisateurs.filter(
     (u) => u.role === 'technicien' && u.statut === 'actif'
   );
@@ -156,7 +156,7 @@ export default function TicketDetailPage() {
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <PriorityBadge nom={ticket.priorite_nom} couleur={ticket.priorite_couleur} />
-        <Badge couleur={couleurStatut(ticket.statut_nom)}>{ticket.statut_nom}</Badge>
+        <Badge couleur={couleurStatut(ticket.statut_code)}>{ticket.statut_nom}</Badge>
         {ticket.categorie_nom && <Badge couleur="gris">{ticket.categorie_nom}</Badge>}
       </div>
 
