@@ -71,7 +71,7 @@ export default function ArticlesPage() {
         {peutEcrire && (
           <Link
             to="/base-connaissances/nouveau"
-            className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+            className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800"
           >
             Nouvel article
           </Link>

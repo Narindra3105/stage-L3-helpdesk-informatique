@@ -100,14 +100,14 @@ export default function TransfertForm({ ticket, monId, onSucces, onAnnuler }: Tr
         <button
           type="submit"
           disabled={envoi || collegues.length === 0}
-          className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+          className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
         >
           {envoi ? 'Transfert...' : 'Transférer'}
         </button>
         <button
           type="button"
           onClick={onAnnuler}
-          className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-indigo-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
         >
           Annuler
         </button>

@@ -36,6 +36,17 @@ export function AuthProvider({ children }: AuthProviderProps) {
     restaurerSession();
   }, []);
 
+  useEffect(() => {
+    const surChangementStockage = (event: StorageEvent) => {
+      if (event.key === 'token' || event.key === null) {
+        window.location.reload();
+      }
+    };
+
+    window.addEventListener('storage', surChangementStockage);
+    return () => window.removeEventListener('storage', surChangementStockage);
+  }, []);
+
   const login = async (payload: LoginPayload) => {
     const reponse = await loginRequest(payload);
     localStorage.setItem('token', reponse.token);

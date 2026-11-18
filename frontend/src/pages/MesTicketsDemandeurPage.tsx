@@ -97,7 +97,7 @@ export default function MesTicketsDemandeurPage() {
         </div>
         <button
           onClick={() => setModalOuvert(true)}
-          className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+          className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800"
         >
           Nouveau ticket
         </button>

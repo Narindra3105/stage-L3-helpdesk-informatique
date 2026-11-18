@@ -97,14 +97,14 @@ export default function CommentItem({
               <button
                 onClick={enregistrer}
                 disabled={occupe || texte.trim() === ''}
-                className="rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+                className="rounded-xl bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
               >
                 Enregistrer
               </button>
               <button
                 onClick={annuler}
                 disabled={occupe}
-                className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-indigo-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
                 Annuler
               </button>

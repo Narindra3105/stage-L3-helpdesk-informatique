@@ -199,7 +199,7 @@ export default function MotDePasseForm({ replie = false, derniereConnexion }: Mo
           <button
             type="submit"
             disabled={isSubmitting}
-            className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+            className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
           >
             {isSubmitting ? 'Enregistrement...' : 'Modifier le mot de passe'}
           </button>
@@ -208,7 +208,7 @@ export default function MotDePasseForm({ replie = false, derniereConnexion }: Mo
               type="button"
               onClick={annuler}
               disabled={isSubmitting}
-              className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+              className="rounded-xl border border-indigo-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
             >
               Annuler
             </button>

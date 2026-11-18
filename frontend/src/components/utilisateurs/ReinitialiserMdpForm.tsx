@@ -94,7 +94,7 @@ export default function ReinitialiserMdpForm({
             <button
               type="button"
               onClick={copier}
-              className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-xl border border-indigo-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
               {copie ? 'Copié' : 'Copier'}
             </button>
@@ -107,7 +107,7 @@ export default function ReinitialiserMdpForm({
         <button
           type="button"
           onClick={onFermer}
-          className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+          className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800"
         >
           Fermer
         </button>
@@ -184,14 +184,14 @@ export default function ReinitialiserMdpForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+          className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
         >
           {isSubmitting ? 'Enregistrement...' : 'Réinitialiser'}
         </button>
         <button
           type="button"
           onClick={onFermer}
-          className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-indigo-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
         >
           Annuler
         </button>

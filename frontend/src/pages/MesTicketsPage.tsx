@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { changerStatut, getTickets } from '../api/ticketService';
+import { getTickets } from '../api/ticketService';
 import { getCategories, getPriorites, getStatuts } from '../api/referentielService';
 import TicketBoard from '../components/tickets/TicketBoard';
 import TicketFilters from '../components/tickets/TicketFilters';
 import { useAuth } from '../hooks/useAuth';
+import { useDeplacementTickets } from '../hooks/useDeplacementTickets';
 import { messageErreur } from '../utils/erreurs';
 import { peutChangerStatut } from '../utils/permissions';
 import type { Categorie, Priorite, Statut } from '../types/referentiel';
@@ -18,7 +19,6 @@ export default function MesTicketsPage() {
   const [categories, setCategories] = useState<Categorie[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [erreur, setErreur] = useState<string | null>(null);
-  const [erreurDeplacement, setErreurDeplacement] = useState<string | null>(null);
 
   const [recherche, setRecherche] = useState<string>('');
   const [prioriteFiltre, setPrioriteFiltre] = useState<string>('');
@@ -76,31 +76,12 @@ export default function MesTicketsPage() {
 
   const peutDeplacer = (ticket: Ticket): boolean => peutChangerStatut(user, ticket);
 
-  const deplacer = async (ticketId: number, statutId: number) => {
-    const ticket = tickets.find((t) => t.id === ticketId);
-    const statut = statuts.find((s) => s.id === statutId);
-
-    if (!ticket || !statut || ticket.statut_id === statutId || !peutDeplacer(ticket)) {
-      return;
-    }
-
-    setErreurDeplacement(null);
-    setTickets((prev) =>
-      prev.map((t) =>
-        t.id === ticketId
-          ? { ...t, statut_id: statut.id, statut_nom: statut.nom, est_final: statut.est_final }
-          : t
-      )
-    );
-
-    try {
-      const misAJour = await changerStatut(ticketId, statutId);
-      setTickets((prev) => prev.map((t) => (t.id === misAJour.id ? misAJour : t)));
-    } catch (e) {
-      setTickets((prev) => prev.map((t) => (t.id === ticketId ? ticket : t)));
-      setErreurDeplacement(messageErreur(e, 'Impossible de modifier le statut du ticket.'));
-    }
-  };
+  const { deplacer, erreurDeplacement } = useDeplacementTickets({
+    tickets,
+    statuts,
+    setTickets,
+    peutDeplacer,
+  });
 
   return (
     <div>

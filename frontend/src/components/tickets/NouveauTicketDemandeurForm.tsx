@@ -119,7 +119,7 @@ export default function NouveauTicketDemandeurForm({
         <button
           type="button"
           onClick={onAnnuler}
-          className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-indigo-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
         >
           Fermer
         </button>
@@ -137,7 +137,7 @@ export default function NouveauTicketDemandeurForm({
         <button
           type="button"
           onClick={() => onSucces(ticketCree)}
-          className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+          className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800"
         >
           Voir le ticket
         </button>
@@ -256,7 +256,7 @@ export default function NouveauTicketDemandeurForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+          className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
         >
           {isSubmitting ? 'Envoi...' : 'Envoyer ma demande'}
         </button>
@@ -264,7 +264,7 @@ export default function NouveauTicketDemandeurForm({
           type="button"
           onClick={onAnnuler}
           disabled={isSubmitting}
-          className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+          className="rounded-xl border border-indigo-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
         >
           Annuler
         </button>

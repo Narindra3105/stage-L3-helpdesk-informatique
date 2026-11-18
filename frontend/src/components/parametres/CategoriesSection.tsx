@@ -123,7 +123,7 @@ export default function CategoriesSection() {
             <button
               type="submit"
               disabled={ajout || nom.trim() === ''}
-              className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+              className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
             >
               {ajout ? 'Ajout...' : 'Ajouter'}
             </button>

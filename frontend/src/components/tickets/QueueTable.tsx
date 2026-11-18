@@ -51,7 +51,7 @@ export default function QueueTable({ tickets, enCoursId, onPrendre }: QueueTable
                 <button
                   onClick={() => onPrendre(ticket)}
                   disabled={enCoursId !== null}
-                  className="rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+                  className="rounded-xl bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
                 >
                   {enCoursId === ticket.id ? '...' : 'Prendre'}
                 </button>

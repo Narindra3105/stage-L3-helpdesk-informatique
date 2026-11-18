@@ -167,13 +167,13 @@ export default function ArticleForm({ article, categories }: ArticleFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+          className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
         >
           {isSubmitting ? 'Enregistrement...' : edition ? 'Enregistrer' : "Créer l'article"}
         </button>
         <Link
           to={lienAnnuler}
-          className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-indigo-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
         >
           Annuler
         </Link>

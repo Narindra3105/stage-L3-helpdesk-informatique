@@ -71,7 +71,7 @@ export default function CommentForm({
             type="button"
             onClick={() => envoyer('public')}
             disabled={envoi || vide}
-            className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+            className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
           >
             Répondre
           </button>
@@ -80,7 +80,7 @@ export default function CommentForm({
               type="button"
               onClick={() => envoyer('interne')}
               disabled={envoi || vide}
-              className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-800 hover:bg-amber-100 disabled:opacity-60"
+              className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800 hover:bg-amber-100 disabled:opacity-60"
             >
               Note interne
             </button>
@@ -104,7 +104,7 @@ export default function CommentForm({
           <button
             type="submit"
             disabled={envoi || vide}
-            className="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+            className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
           >
             {envoi ? 'Envoi...' : 'Envoyer'}
           </button>

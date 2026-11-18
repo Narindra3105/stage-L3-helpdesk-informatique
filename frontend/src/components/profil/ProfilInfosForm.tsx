@@ -163,7 +163,7 @@ export default function ProfilInfosForm({
         <button
           type="submit"
           disabled={isSubmitting || !isDirty}
-          className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+          className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
         >
           {isSubmitting ? 'Enregistrement...' : 'Enregistrer'}
         </button>

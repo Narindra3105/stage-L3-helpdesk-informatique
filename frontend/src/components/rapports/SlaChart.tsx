@@ -1,10 +1,11 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import {
+  COULEUR_BARRE,
+  COULEUR_GRILLE,
+  COULEUR_SURVOL,
+  COULEUR_TEXTE,
+} from '../../utils/couleursGraphique';
 import type { SlaSemaine } from '../../types/stats';
-
-const COULEUR_BARRE = '#6F8FBF';
-const COULEUR_GRILLE = '#E5E9F0';
-const COULEUR_TEXTE = '#64748B';
-const COULEUR_SURVOL = '#F1F5F9';
 
 interface SlaChartProps {
   semaines: SlaSemaine[];

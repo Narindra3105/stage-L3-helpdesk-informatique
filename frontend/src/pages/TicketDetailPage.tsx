@@ -240,7 +240,7 @@ export default function TicketDetailPage() {
                 <button
                   onClick={() => appliquer(() => changerStatut(ticket.id, statutResolu.id))}
                   disabled={enCours}
-                  className="w-full rounded-lg bg-blue-700 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+                  className="w-full rounded-xl bg-blue-700 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
                 >
                   Marquer comme résolu
                 </button>

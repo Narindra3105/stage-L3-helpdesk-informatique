@@ -70,7 +70,7 @@ export default function StatutsSection() {
         </div>
         <button
           onClick={() => setModal({ mode: 'creation' })}
-          className="shrink-0 rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
+          className="shrink-0 rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
         >
           Ajouter un statut
         </button>

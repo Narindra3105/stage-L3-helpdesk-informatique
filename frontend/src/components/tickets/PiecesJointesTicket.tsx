@@ -158,7 +158,7 @@ export default function PiecesJointesTicket({ ticket }: PiecesJointesTicketProps
                 <button
                   onClick={envoyer}
                   disabled={envoi}
-                  className="mt-3 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+                  className="mt-3 rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
                 >
                   {envoi ? 'Envoi...' : 'Envoyer les fichiers'}
                 </button>

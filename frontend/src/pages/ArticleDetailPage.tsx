@@ -113,13 +113,13 @@ export default function ArticleDetailPage() {
         <div className="mt-4 flex gap-3">
           <Link
             to={`/base-connaissances/${article.id}/modifier`}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded-xl border border-indigo-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
           >
             Modifier
           </Link>
           <button
             onClick={supprimer}
-            className="rounded-lg border border-red-200 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50"
+            className="rounded-xl border border-red-200 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50"
           >
             Supprimer
           </button>

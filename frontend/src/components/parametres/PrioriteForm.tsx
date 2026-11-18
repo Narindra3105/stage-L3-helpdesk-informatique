@@ -146,7 +146,7 @@ export default function PrioriteForm({
           <input
             id="couleur"
             type="color"
-            className="mt-1 h-10 w-24 cursor-pointer rounded-lg border border-slate-300 bg-white p-1"
+            className="mt-1 h-10 w-24 cursor-pointer rounded-xl border border-indigo-200 bg-white p-1"
             {...register('couleur')}
           />
           {errors.couleur && <p className="mt-1 text-sm text-red-600">{errors.couleur.message}</p>}
@@ -170,14 +170,14 @@ export default function PrioriteForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+          className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
         >
           {isSubmitting ? 'Enregistrement...' : edition ? 'Enregistrer' : 'Créer la priorité'}
         </button>
         <button
           type="button"
           onClick={onAnnuler}
-          className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-indigo-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
         >
           Annuler
         </button>

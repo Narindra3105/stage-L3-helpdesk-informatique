@@ -38,7 +38,7 @@ export default function RapportsSlaPage() {
         </div>
         <button
           onClick={() => window.print()}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 print:hidden"
+          className="rounded-xl border border-indigo-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 print:hidden"
         >
           Exporter en PDF
         </button>

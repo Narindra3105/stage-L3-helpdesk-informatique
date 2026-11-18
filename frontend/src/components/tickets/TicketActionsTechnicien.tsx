@@ -7,10 +7,10 @@ import type { Statut } from '../../types/referentiel';
 import type { Ticket } from '../../types/ticket';
 
 const classePrimaire =
-  'w-full rounded-lg bg-blue-700 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60';
+  'w-full rounded-xl bg-blue-700 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60';
 
 const classeSecondaire =
-  'w-full rounded-lg border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60';
+  'w-full rounded-xl border border-indigo-200 bg-white py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60';
 
 interface TicketActionsTechnicienProps {
   ticket: Ticket;

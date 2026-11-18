@@ -57,7 +57,7 @@ export default function TechnicienCard({ technicien, onModifier }: TechnicienCar
 
       <button
         onClick={() => onModifier(technicien)}
-        className="mt-4 w-full rounded-lg border border-slate-300 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+        className="mt-4 w-full rounded-xl border border-indigo-200 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
       >
         Modifier
       </button>
