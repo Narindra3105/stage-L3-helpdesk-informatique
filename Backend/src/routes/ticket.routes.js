@@ -5,6 +5,7 @@ const roleMiddleware = require('../middlewares/role.middleware');
 const validate = require('../middlewares/validate.middleware');
 const {
   idRule,
+  listeRules,
   creerTicketRules,
   modifierTicketRules,
   assignationRules,
@@ -15,7 +16,7 @@ const ticketController = require('../controllers/ticket.controller');
 
 router.use(authMiddleware);
 
-router.get('/', ticketController.getAll);
+router.get('/', listeRules, validate, ticketController.getAll);
 router.get('/:id', idRule, validate, ticketController.getOne);
 router.post('/', creerTicketRules, validate, ticketController.create);
 

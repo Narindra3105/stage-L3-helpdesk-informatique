@@ -20,15 +20,26 @@ const SELECT_TICKET = `
     JOIN statut s ON s.id = t.statut_id
 `;
 
-const findAll = async ({ demandeurId } = {}) => {
-    let sql = SELECT_TICKET;
+const findAll = async ({ demandeurId, technicienId, fileAttente } = {}) => {
+    const conditions = [];
     const params = [];
 
     if (demandeurId) {
-        sql += ' WHERE t.demandeur_id = ?';
+        conditions.push('t.demandeur_id = ?');
         params.push(demandeurId);
     }
+    if (technicienId) {
+        conditions.push('t.technicien_id = ?');
+        params.push(technicienId);
+    }
+    if (fileAttente) {
+        conditions.push('t.technicien_id IS NULL AND s.est_final = 0');
+    }
 
+    let sql = SELECT_TICKET;
+    if (conditions.length > 0) {
+        sql += ` WHERE ${conditions.join(' AND ')}`;
+    }
     sql += ' ORDER BY t.date_creation DESC';
 
     const [rows] = await pool.query(sql, params);

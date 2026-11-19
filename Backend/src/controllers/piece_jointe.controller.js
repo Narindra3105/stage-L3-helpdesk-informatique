@@ -4,15 +4,14 @@ const pieceJointeModel = require('../models/piece_jointe.model');
 const ticketModel = require('../models/ticket.model');
 const AppError = require('../utils/AppError');
 const { DOSSIER } = require('../middlewares/upload.middleware');
+const { verifierAccesTicket } = require('../utils/accesTicket');
 
 const chargerTicketAccessible = async (ticketId, user) => {
     const ticket = await ticketModel.findById(ticketId);
     if (!ticket) {
         throw new AppError('Ticket introuvable', 404);
     }
-    if (user.role === 'demandeur' && ticket.demandeur_id !== user.id) {
-        throw new AppError('Accès refusé à ce ticket', 403);
-    }
+    verifierAccesTicket(ticket, user);
     return ticket;
 };
 

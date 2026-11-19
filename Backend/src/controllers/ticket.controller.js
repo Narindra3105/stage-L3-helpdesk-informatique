@@ -3,6 +3,7 @@ const AppError = require('../utils/AppError');
 const handleDbError = require('../utils/handleDbError');
 const utilisateurModel = require('../models/utilisateur.model');
 const statutModel = require('../models/statut.model');
+const { verifierAccesTicket } = require('../utils/accesTicket');
 
 const MESSAGES_DB = {
     referenced: 'Ce ticket est lié à des commentaires',
@@ -13,23 +14,33 @@ const MESSAGES_DB = {
     },
 };
 
-exports.getAll = async(req, res) => {
-    const tickets = 
-        req.user.role === 'demandeur'
-            ? await ticketModel.findAll({demandeurId:req.user.id})
-            : await ticketModel.findAll();
+exports.getAll = async (req, res) => {
+    const { role, id } = req.user;
 
+    if (role === 'demandeur') {
+        const tickets = await ticketModel.findAll({ demandeurId: id });
+        return res.json(tickets);
+    }
+
+    if (role === 'technicien') {
+        const vue = req.query.vue ?? 'mes-tickets';
+        const tickets =
+            vue === 'file-attente'
+                ? await ticketModel.findAll({ fileAttente: true })
+                : await ticketModel.findAll({ technicienId: id });
+        return res.json(tickets);
+    }
+
+    const tickets = await ticketModel.findAll();
     res.json(tickets);
 };
 
-exports.getOne = async(req, res) =>{
+exports.getOne = async (req, res) => {
     const ticket = await ticketModel.findById(req.params.id);
-    if(!ticket){
+    if (!ticket) {
         throw new AppError('Ticket introuvable', 404);
     }
-    if(req.user.role === 'demandeur' && ticket.demandeur_id !== req.user.id){
-        throw new AppError('Accès refusé à ce ticket', 403);
-    }
+    verifierAccesTicket(ticket, req.user);
     res.json(ticket);
 };
 

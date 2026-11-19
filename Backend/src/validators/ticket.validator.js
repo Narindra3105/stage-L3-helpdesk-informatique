@@ -1,8 +1,16 @@
-const {body,param}=require('express-validator');
+const {body,param,query}=require('express-validator');
+
+const VUES = ['mes-tickets', 'file-attente'];
 
 const idRule = [
     param('id')
         .isInt({min:1}).withMessage("L'identifiant doit être un entier positif"),
+];
+
+const listeRules = [
+    query('vue')
+        .optional()
+        .isIn(VUES).withMessage(`La vue doit être : ${VUES.join(', ')}`),
 ];
 
 const champsTexte = [
@@ -57,8 +65,17 @@ const transfertRules = [
         .isInt({min:1}).withMessage("L'identifiant du technicien doit être un entier positif")
         .toInt(),
 ];
+
 const creerTicketRules = [...champsTexte, ...champsReferences];
 
 const modifierTicketRules = champsTexte;
 
-module.exports = {idRule, creerTicketRules, modifierTicketRules, assignationRules, changementStatutRules,transfertRules};
+module.exports = {
+    idRule,
+    listeRules,
+    creerTicketRules,
+    modifierTicketRules,
+    assignationRules,
+    changementStatutRules,
+    transfertRules,
+};

@@ -2,6 +2,7 @@ const commentaireModel = require('../models/commentaire.model');
 const ticketModel = require('../models/ticket.model');
 const AppError = require('../utils/AppError');
 const handleDbError = require('../utils/handleDbError');
+const { verifierAccesTicket } = require('../utils/accesTicket');
 
 const MESSAGES_DB = {
     missing: {
@@ -14,9 +15,7 @@ const chargerTicketAccessible = async (ticketId, user) => {
     if (!ticket) {
         throw new AppError('Ticket introuvable', 404);
     }
-    if (user.role === 'demandeur' && ticket.demandeur_id !== user.id) {
-        throw new AppError('Accès refusé à ce ticket', 403);
-    }
+    verifierAccesTicket(ticket, user);
     return ticket;
 };
 
