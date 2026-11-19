@@ -28,7 +28,7 @@ export default function MesTicketsPage() {
     const charger = async () => {
       try {
         const [listeTickets, listeStatuts, listePriorites, listeCategories] = await Promise.all([
-          getTickets(),
+          getTickets('mes-tickets'),
           getStatuts(),
           getPriorites(),
           getCategories(),

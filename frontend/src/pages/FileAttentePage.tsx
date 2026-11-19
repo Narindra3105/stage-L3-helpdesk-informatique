@@ -27,7 +27,7 @@ export default function FileAttentePage() {
     const charger = async () => {
       try {
         const [listeTickets, listePriorites, listeCategories] = await Promise.all([
-          getTickets(),
+          getTickets('file-attente'),
           getPriorites(),
           getCategories(),
         ]);

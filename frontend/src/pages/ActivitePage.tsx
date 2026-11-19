@@ -19,7 +19,7 @@ export default function ActivitePage() {
   useEffect(() => {
     const charger = async () => {
       try {
-        const liste = await getTickets();
+        const liste = await getTickets('mes-tickets');
         setTickets(liste);
       } catch (e) {
         setErreur(messageErreur(e, 'Impossible de charger votre activité.'));

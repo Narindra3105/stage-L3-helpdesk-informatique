@@ -1,8 +1,12 @@
 import axiosClient from './axiosClient';
 import type { NouveauTicketPayload, Ticket } from '../types/ticket';
 
-export const getTickets = async (): Promise<Ticket[]> => {
-  const { data } = await axiosClient.get<Ticket[]>('/tickets');
+export type VueTickets = 'mes-tickets' | 'file-attente';
+
+export const getTickets = async (vue?: VueTickets): Promise<Ticket[]> => {
+  const { data } = await axiosClient.get<Ticket[]>('/tickets', {
+    params: vue ? { vue } : undefined,
+  });
   return data;
 };
 

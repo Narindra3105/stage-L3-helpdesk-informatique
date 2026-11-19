@@ -22,7 +22,7 @@ export default function DashboardTechnicienPage() {
   useEffect(() => {
     const charger = async () => {
       try {
-        const [listeTickets, listePriorites] = await Promise.all([getTickets(), getPriorites()]);
+        const [listeTickets, listePriorites] = await Promise.all([getTickets('mes-tickets'), getPriorites()]);
         setTickets(listeTickets);
         setPriorites(listePriorites);
       } catch (e) {
