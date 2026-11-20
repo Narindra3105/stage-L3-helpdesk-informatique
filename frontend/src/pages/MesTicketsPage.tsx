@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getTickets } from '../api/ticketService';
 import { getCategories, getPriorites, getStatuts } from '../api/referentielService';
 import TicketBoard from '../components/tickets/TicketBoard';
 import TicketFilters from '../components/tickets/TicketFilters';
+import { useActualisationAuto } from '../hooks/useActualisationAuto';
 import { useAuth } from '../hooks/useAuth';
 import { useDeplacementTickets } from '../hooks/useDeplacementTickets';
 import { messageErreur } from '../utils/erreurs';
@@ -76,12 +77,28 @@ export default function MesTicketsPage() {
 
   const peutDeplacer = (ticket: Ticket): boolean => peutChangerStatut(user, ticket);
 
-  const { deplacer, erreurDeplacement } = useDeplacementTickets({
+  const { deplacer, erreurDeplacement, generationRef } = useDeplacementTickets({
     tickets,
     statuts,
     setTickets,
     peutDeplacer,
   });
+
+  const rafraichir = useCallback(async (): Promise<boolean> => {
+    const generation = generationRef.current;
+    try {
+      const liste = await getTickets('mes-tickets');
+      if (generation !== generationRef.current) {
+        return false;
+      }
+      setTickets(liste);
+      return true;
+    } catch {
+      return false;
+    }
+  }, [generationRef]);
+
+  useActualisationAuto(rafraichir, { actif: !loading && !erreur });
 
   return (
     <div>

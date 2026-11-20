@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { format } from 'date-fns';
 import { getTickets, prendreTicket } from '../api/ticketService';
 import { getCategories, getPriorites } from '../api/referentielService';
 import QueueTable from '../components/tickets/QueueTable';
 import TicketFilters from '../components/tickets/TicketFilters';
+import { INTERVALLE_PAR_DEFAUT_MS, useActualisationAuto } from '../hooks/useActualisationAuto';
 import { messageErreur } from '../utils/erreurs';
 import type { Categorie, Priorite } from '../types/referentiel';
 import type { Ticket } from '../types/ticket';
@@ -18,6 +20,8 @@ export default function FileAttentePage() {
   const [succes, setSucces] = useState<string | null>(null);
   const [enCoursId, setEnCoursId] = useState<number | null>(null);
   const [rechargement, setRechargement] = useState<number>(0);
+  const [derniereMiseAJour, setDerniereMiseAJour] = useState<Date | null>(null);
+  const generationRef = useRef<number>(0);
 
   const [recherche, setRecherche] = useState<string>('');
   const [prioriteFiltre, setPrioriteFiltre] = useState<string>('');
@@ -34,6 +38,7 @@ export default function FileAttentePage() {
         setTickets(listeTickets);
         setPriorites(listePriorites);
         setCategories(listeCategories);
+        setDerniereMiseAJour(new Date());
       } catch (e) {
         setErreur(messageErreur(e, "Impossible de charger la file d'attente."));
       } finally {
@@ -43,6 +48,25 @@ export default function FileAttentePage() {
 
     charger();
   }, [rechargement]);
+
+  const rafraichir = useCallback(async (): Promise<boolean> => {
+    const generation = generationRef.current;
+    try {
+      const liste = await getTickets('file-attente');
+      if (generation !== generationRef.current) {
+        return false;
+      }
+      setTickets(liste);
+      setDerniereMiseAJour(new Date());
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  useActualisationAuto(rafraichir, {
+    actif: !loading && !erreur && enCoursId === null,
+  });
 
   const totalEnAttente = tickets.filter((t) => t.technicien_id === null && !t.est_final).length;
 
@@ -79,6 +103,7 @@ export default function FileAttentePage() {
   }, [tickets, priorites, recherche, prioriteFiltre, categorieFiltre]);
 
   const prendre = async (ticket: Ticket) => {
+    generationRef.current += 1;
     setErreurAction(null);
     setSucces(null);
     setEnCoursId(ticket.id);
@@ -90,6 +115,7 @@ export default function FileAttentePage() {
       setErreurAction(messageErreur(e, 'Impossible de prendre ce ticket.'));
       setRechargement((n) => n + 1);
     } finally {
+      generationRef.current += 1;
       setEnCoursId(null);
     }
   };
@@ -100,6 +126,12 @@ export default function FileAttentePage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">File d'attente</h1>
           <p className="mt-1 text-sm text-slate-500">Tickets en attente de prise en charge</p>
+          {derniereMiseAJour && (
+            <p className="mt-1 text-xs text-slate-400">
+              Actualisée automatiquement toutes les {INTERVALLE_PAR_DEFAUT_MS / 1000} s · dernière
+              mise à jour à {format(derniereMiseAJour, 'HH:mm:ss')}
+            </p>
+          )}
         </div>
         <button
           onClick={() => setRechargement((n) => n + 1)}

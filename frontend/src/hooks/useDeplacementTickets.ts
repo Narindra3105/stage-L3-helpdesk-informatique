@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { changerStatut } from '../api/ticketService';
 import { messageErreur } from '../utils/erreurs';
@@ -19,6 +19,7 @@ export const useDeplacementTickets = ({
   peutDeplacer,
 }: OptionsDeplacement) => {
   const [erreurDeplacement, setErreurDeplacement] = useState<string | null>(null);
+  const generationRef = useRef<number>(0);
 
   const deplacer = async (ticketId: number, statutId: number) => {
     const ticket = tickets.find((t) => t.id === ticketId);
@@ -28,11 +29,18 @@ export const useDeplacementTickets = ({
       return;
     }
 
+    generationRef.current += 1;
     setErreurDeplacement(null);
     setTickets((prev) =>
       prev.map((t) =>
         t.id === ticketId
-          ? { ...t, statut_id: statut.id, statut_nom: statut.nom, statut_code: statut.code, est_final: statut.est_final }
+          ? {
+              ...t,
+              statut_id: statut.id,
+              statut_nom: statut.nom,
+              statut_code: statut.code,
+              est_final: statut.est_final,
+            }
           : t
       )
     );
@@ -43,8 +51,10 @@ export const useDeplacementTickets = ({
     } catch (e) {
       setTickets((prev) => prev.map((t) => (t.id === ticketId ? ticket : t)));
       setErreurDeplacement(messageErreur(e, 'Impossible de modifier le statut du ticket.'));
+    } finally {
+      generationRef.current += 1;
     }
   };
 
-  return { deplacer, erreurDeplacement };
+  return { deplacer, erreurDeplacement, generationRef };
 };

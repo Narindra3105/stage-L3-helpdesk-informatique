@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getTickets } from '../api/ticketService';
 import { getPriorites } from '../api/referentielService';
 import StatCard from '../components/common/StatCard';
 import WatchTable from '../components/dashboard/WatchTable';
+import { useActualisationAuto } from '../hooks/useActualisationAuto';
 import { useAuth } from '../hooks/useAuth';
 import { messageErreur } from '../utils/erreurs';
 import { formatDuree, nomComplet } from '../utils/format';
@@ -22,7 +23,10 @@ export default function DashboardTechnicienPage() {
   useEffect(() => {
     const charger = async () => {
       try {
-        const [listeTickets, listePriorites] = await Promise.all([getTickets('mes-tickets'), getPriorites()]);
+        const [listeTickets, listePriorites] = await Promise.all([
+          getTickets('mes-tickets'),
+          getPriorites(),
+        ]);
         setTickets(listeTickets);
         setPriorites(listePriorites);
       } catch (e) {
@@ -34,6 +38,18 @@ export default function DashboardTechnicienPage() {
 
     charger();
   }, []);
+
+  const rafraichir = useCallback(async (): Promise<boolean> => {
+    try {
+      const liste = await getTickets('mes-tickets');
+      setTickets(liste);
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  useActualisationAuto(rafraichir, { actif: !loading && !erreur });
 
   const stats = useMemo(() => {
     if (user === null) {
