@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { isAxiosError } from 'axios';
+import { Lock, Mail } from 'lucide-react';
 import AuthLayout from '../components/auth/AuthLayout';
 import { useAuth } from '../hooks/useAuth';
 import { messageErreur } from '../utils/erreurs';
@@ -55,14 +56,14 @@ export default function LoginPage() {
       pied={
         <>
           Pas encore de compte ?{' '}
-          <Link to="/register" className="font-medium text-blue-700 hover:underline">
+          <Link to="/register" className="font-semibold text-blue-700 hover:underline">
             Créer un compte
           </Link>
         </>
       }
     >
       {sessionExpiree && (
-        <p className="mt-6 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        <p className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
           Votre session a expiré ou a été fermée depuis un autre appareil. Reconnectez-vous.
         </p>
       )}
@@ -72,19 +73,25 @@ export default function LoginPage() {
           <label htmlFor="email" className={classeLabel}>
             Adresse e-mail
           </label>
-          <input
-            id="email"
-            type="email"
-            placeholder="nom@entreprise.com"
-            className={classeChamp}
-            {...register('email', {
-              required: "L'adresse e-mail est obligatoire",
-              pattern: {
-                value: /^\S+@\S+\.\S+$/,
-                message: 'Adresse e-mail invalide',
-              },
-            })}
-          />
+          <div className="relative">
+            <Mail
+              size={18}
+              className="pointer-events-none absolute left-4 top-1/2 mt-0.5 -translate-y-1/2 text-blue-600"
+            />
+            <input
+              id="email"
+              type="email"
+              placeholder="nom@entreprise.com"
+              className={`${classeChamp} pl-11!`}
+              {...register('email', {
+                required: "L'adresse e-mail est obligatoire",
+                pattern: {
+                  value: /^\S+@\S+\.\S+$/,
+                  message: 'Adresse e-mail invalide',
+                },
+              })}
+            />
+          </div>
           {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>}
         </div>
 
@@ -92,22 +99,28 @@ export default function LoginPage() {
           <label htmlFor="mdp" className={classeLabel}>
             Mot de passe
           </label>
-          <input
-            id="mdp"
-            type="password"
-            placeholder="••••••••"
-            className={classeChamp}
-            {...register('mdp', { required: 'Le mot de passe est obligatoire' })}
-          />
+          <div className="relative">
+            <Lock
+              size={18}
+              className="pointer-events-none absolute left-4 top-1/2 mt-0.5 -translate-y-1/2 text-blue-600"
+            />
+            <input
+              id="mdp"
+              type="password"
+              placeholder="••••••••"
+              className={`${classeChamp} pl-11!`}
+              {...register('mdp', { required: 'Le mot de passe est obligatoire' })}
+            />
+          </div>
           {errors.mdp && <p className="mt-1 text-sm text-red-600">{errors.mdp.message}</p>}
         </div>
 
-        {erreur && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{erreur}</p>}
+        {erreur && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{erreur}</p>}
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-xl bg-blue-700 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+          className="w-full rounded-xl bg-blue-700 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-700/30 hover:bg-blue-800 disabled:opacity-60"
         >
           {isSubmitting ? 'Connexion...' : 'Se connecter'}
         </button>

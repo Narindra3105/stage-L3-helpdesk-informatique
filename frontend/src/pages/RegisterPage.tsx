@@ -194,7 +194,7 @@ export default function RegisterPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-xl bg-blue-700 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+          className="w-full rounded-xl bg-blue-700 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-700/30 hover:bg-blue-800 disabled:opacity-60"
         >
           {isSubmitting ? 'Création du compte...' : 'Créer mon compte'}
         </button>
