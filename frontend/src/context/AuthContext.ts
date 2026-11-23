@@ -9,6 +9,7 @@ export interface AuthContextType {
   login: (payload: LoginPayload) => Promise<void>;
   logout: () => void;
   mettreAJourUtilisateur: (utilisateur: Utilisateur) => void;
+  mettreAJourToken: (token: string) => void;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);

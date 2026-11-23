@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS utilisateur (
     prenom VARCHAR(100) DEFAULT NULL,
     email VARCHAR(150) NOT NULL,
     mdp VARCHAR(255) NOT NULL,
+    token_version INT UNSIGNED NOT NULL DEFAULT 0,
     role ENUM ('admin', 'technicien', 'demandeur') NOT NULL DEFAULT 'demandeur',
     equipe_id INT UNSIGNED DEFAULT NULL,
     statut ENUM ('actif', 'absent', 'inactif') NOT NULL DEFAULT 'actif',

@@ -4,6 +4,7 @@ import { changerMotDePasse } from '../../api/profilService';
 import { codeStatut, erreursChamps, messageErreur } from '../../utils/erreurs';
 import { formatDateHeure } from '../../utils/date';
 import { classeChamp, classeLabel } from '../../utils/styles';
+import { useAuth } from '../../hooks/useAuth';
 
 interface FormulaireMdp {
   mdp_actuel: string;
@@ -23,6 +24,7 @@ interface MotDePasseFormProps {
 }
 
 export default function MotDePasseForm({ replie = false, derniereConnexion }: MotDePasseFormProps) {
+  const { mettreAJourToken } = useAuth();
   const [erreur, setErreur] = useState<string | null>(null);
   const [succes, setSucces] = useState<boolean>(false);
   const [afficher, setAfficher] = useState<boolean>(false);
@@ -43,7 +45,11 @@ export default function MotDePasseForm({ replie = false, derniereConnexion }: Mo
     setSucces(false);
 
     try {
-      await changerMotDePasse({ mdp_actuel: data.mdp_actuel, nouveau_mdp: data.nouveau_mdp });
+      const reponse = await changerMotDePasse({
+        mdp_actuel: data.mdp_actuel,
+        nouveau_mdp: data.nouveau_mdp,
+      });
+      mettreAJourToken(reponse.token);
       reset();
       setSucces(true);
       if (replie) {

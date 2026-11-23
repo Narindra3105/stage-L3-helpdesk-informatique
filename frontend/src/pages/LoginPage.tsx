@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import AuthLayout from '../components/auth/AuthLayout';
 import { useAuth } from '../hooks/useAuth';
+import { messageErreur } from '../utils/erreurs';
 import { classeChamp, classeLabel } from '../utils/styles';
 import type { LoginPayload } from '../types/auth';
 
 export default function LoginPage() {
   const { user, loading, login } = useAuth();
   const navigate = useNavigate();
+  const [parametres] = useSearchParams();
+  const sessionExpiree = parametres.get('session') === 'expiree';
   const [erreur, setErreur] = useState<string | null>(null);
 
   const {
@@ -30,7 +33,9 @@ export default function LoginPage() {
     } catch (e) {
       if (isAxiosError(e) && e.response) {
         const status = e.response.status;
-        if (status === 400 || status === 401) {
+        if (status === 429) {
+          setErreur(messageErreur(e, 'Trop de tentatives. Réessayez dans quelques minutes.'));
+        } else if (status === 400 || status === 401) {
           setErreur('Adresse e-mail ou mot de passe incorrect.');
         } else if (status === 403) {
           setErreur('Ce compte a été désactivé. Contactez un administrateur.');
@@ -56,6 +61,12 @@ export default function LoginPage() {
         </>
       }
     >
+      {sessionExpiree && (
+        <p className="mt-6 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+          Votre session a expiré ou a été fermée depuis un autre appareil. Reconnectez-vous.
+        </p>
+      )}
+
       <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5" noValidate>
         <div>
           <label htmlFor="email" className={classeLabel}>

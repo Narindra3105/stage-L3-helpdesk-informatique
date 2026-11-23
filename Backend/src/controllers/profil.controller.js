@@ -2,6 +2,7 @@ const bcrypt = require('bcrypt');
 const utilisateurModel = require('../models/utilisateur.model');
 const AppError = require('../utils/AppError');
 const handleDbError = require('../utils/handleDbError');
+const { genererToken } = require('../utils/jwt');
 
 const MESSAGES_DB = {
   duplicate: 'Cet email est déjà utilisé',
@@ -66,5 +67,8 @@ exports.changerMdp = async (req, res) => {
   const nouveauHash = await bcrypt.hash(nouveau_mdp, 10);
   await utilisateurModel.changerMdp(req.user.id, nouveauHash);
 
-  res.status(204).send();
+  const compte = await utilisateurModel.findPourAuth(req.user.id);
+  const token = genererToken(compte);
+
+  res.status(200).json({ token });
 };

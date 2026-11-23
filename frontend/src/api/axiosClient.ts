@@ -59,7 +59,7 @@ axiosClient.interceptors.response.use(
       if (error.response?.status === 401 && !estConnexion) {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
-        window.location.href = '/login';
+        window.location.href = '/login?session=expiree';
         return Promise.reject(error);
       }
 

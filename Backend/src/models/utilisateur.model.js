@@ -21,6 +21,14 @@ const findById = async (id) => {
   return rows[0];
 };
 
+const findPourAuth = async (id) => {
+  const [rows] = await pool.query(
+    'SELECT id, role, statut, token_version FROM utilisateur WHERE id = ?',
+    [id]
+  );
+  return rows[0];
+};
+
 const create = async ({
   nom,
   prenom = null,
@@ -55,8 +63,12 @@ const updateDerniereActivite = async (id) => {
 const remove = async (id) => {
   await pool.query('DELETE FROM utilisateur WHERE id = ?', [id]);
 };
+
 const changerMdp = async (id, mdpHash) => {
-  await pool.query('UPDATE utilisateur SET mdp = ? WHERE id = ?', [mdpHash, id]);
+  await pool.query(
+    'UPDATE utilisateur SET mdp = ?, token_version = token_version + 1 WHERE id = ?',
+    [mdpHash, id]
+  );
 };
 
 const findTechniciensActifs = async () => {
@@ -89,6 +101,7 @@ module.exports = {
   findAll,
   findByEmail,
   findById,
+  findPourAuth,
   create,
   changerMdp,
   findTechniciensActifs,

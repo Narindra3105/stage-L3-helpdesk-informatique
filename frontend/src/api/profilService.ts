@@ -21,6 +21,9 @@ export const changerDisponibilite = async (statut: StatutDisponibilite): Promise
   return data;
 };
 
-export const changerMotDePasse = async (payload: ChangementMdpPayload): Promise<void> => {
-  await axiosClient.patch('/profil/mdp', payload);
+export const changerMotDePasse = async (
+  payload: ChangementMdpPayload
+): Promise<{ token: string }> => {
+  const { data } = await axiosClient.patch<{ token: string }>('/profil/mdp', payload);
+  return data;
 };
