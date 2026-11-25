@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Plus, Ticket as IconeTicket } from 'lucide-react';
 import { getTickets } from '../api/ticketService';
 import { getPriorites, getStatuts } from '../api/referentielService';
+import EnTetePage from '../components/common/EnTetePage';
 import Modal from '../components/common/Modal';
 import NouveauTicketForm from '../components/tickets/NouveauTicketForm';
 import TicketBoard from '../components/tickets/TicketBoard';
@@ -99,20 +101,21 @@ export default function TicketsPage() {
 
   return (
     <div>
-      <div className="flex items-start justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Tickets</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Glissez les cartes d'une colonne à l'autre pour changer le statut
-          </p>
-        </div>
-        <button
-          onClick={() => setModalOuvert(true)}
-          className="rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
-        >
-          Nouveau ticket
-        </button>
-      </div>
+      <EnTetePage
+        icone={IconeTicket}
+        tuile
+        titre="Tickets"
+        sousTitre="Glissez les cartes d'une colonne à l'autre pour changer le statut"
+        action={
+          <button
+            onClick={() => setModalOuvert(true)}
+            className="flex items-center gap-2 rounded-2xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-700/30 hover:bg-blue-800"
+          >
+            <Plus size={18} />
+            Nouveau ticket
+          </button>
+        }
+      />
 
       {loading && <p className="mt-8 text-slate-500">Chargement...</p>}
 

@@ -1,3 +1,4 @@
+import { Tag, User } from 'lucide-react';
 import FilterSelect from '../common/FilterSelect';
 import SearchInput from '../common/SearchInput';
 import type { Categorie, Priorite } from '../../types/referentiel';
@@ -50,6 +51,7 @@ export default function TicketFilters({
       {categories && onCategorie && categorie !== undefined && (
         <FilterSelect
           label="Catégorie"
+          icone={Tag}
           value={categorie}
           onChange={onCategorie}
           options={categories.map((c) => ({ valeur: String(c.id), libelle: c.nom }))}
@@ -59,6 +61,7 @@ export default function TicketFilters({
       {techniciens && onTechnicien && technicien !== undefined && (
         <FilterSelect
           label="Technicien"
+          icone={User}
           value={technicien}
           onChange={onTechnicien}
           options={[

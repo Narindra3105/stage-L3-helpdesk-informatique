@@ -10,7 +10,7 @@ interface CarrouselProps {
 }
 
 const classeFleche =
-  'absolute top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-200/90 text-slate-700 shadow-sm hover:bg-slate-300 print:hidden';
+  'absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-800 shadow-lg shadow-blue-900/15 ring-1 ring-slate-100 transition-colors hover:bg-slate-50 print:hidden';
 
 export default function Carrousel({ children }: CarrouselProps) {
   const conteneurRef = useRef<HTMLDivElement>(null);
@@ -62,7 +62,7 @@ export default function Carrousel({ children }: CarrouselProps) {
           aria-label="Colonnes précédentes"
           className={`${classeFleche} -left-4`}
         >
-          <ChevronLeft size={22} strokeWidth={1.5} />
+          <ChevronLeft size={22} strokeWidth={2} />
         </button>
       )}
 
@@ -83,7 +83,7 @@ export default function Carrousel({ children }: CarrouselProps) {
           aria-label="Colonnes suivantes"
           className={`${classeFleche} -right-4`}
         >
-          <ChevronRight size={22} strokeWidth={1.5} />
+          <ChevronRight size={22} strokeWidth={2} />
         </button>
       )}
     </div>
