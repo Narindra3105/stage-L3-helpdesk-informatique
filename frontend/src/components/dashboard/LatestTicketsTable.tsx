@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight, FileText } from 'lucide-react';
 import Badge from '../common/Badge';
 import ListeStylee from '../common/ListeStylee';
 import type { ColonneListe } from '../common/ListeStylee';
@@ -42,16 +44,32 @@ const colonnes: ColonneListe<DernierTicket>[] = [
 
 interface LatestTicketsTableProps {
   tickets: DernierTicket[];
+  lienVoirTous?: string;
 }
 
-export default function LatestTicketsTable({ tickets }: LatestTicketsTableProps) {
+export default function LatestTicketsTable({ tickets, lienVoirTous }: LatestTicketsTableProps) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-slate-900">Derniers tickets</h2>
+    <div className="h-full rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="flex items-center gap-3 text-lg font-bold text-slate-900">
+          <FileText size={22} className="text-blue-700" />
+          Derniers tickets
+        </h2>
+        {lienVoirTous && (
+          <Link
+            to={lienVoirTous}
+            className="flex shrink-0 items-center gap-1 text-sm font-semibold text-blue-700 hover:underline"
+          >
+            Voir tous
+            <ArrowRight size={16} />
+          </Link>
+        )}
+      </div>
+
       {tickets.length === 0 ? (
-        <p className="mt-4 text-sm text-slate-500">Aucun ticket pour le moment.</p>
+        <p className="mt-6 text-sm text-slate-500">Aucun ticket pour le moment.</p>
       ) : (
-        <div className="mt-4">
+        <div className="mt-5">
           <ListeStylee integree colonnes={colonnes} lignes={tickets} cleLigne={(t) => t.id} />
         </div>
       )}

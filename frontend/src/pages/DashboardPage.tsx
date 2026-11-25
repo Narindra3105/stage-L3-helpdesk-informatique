@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Clock, CircleCheck, Headset, Hourglass, Percent, Ticket } from 'lucide-react';
 import { getDashboardStats } from '../api/statsService';
+import EnTetePage from '../components/common/EnTetePage';
 import Modal from '../components/common/Modal';
 import StatCard from '../components/common/StatCard';
 import LatestTicketsTable from '../components/dashboard/LatestTicketsTable';
@@ -37,18 +39,21 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <div className="flex items-start justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Tableau de bord</h1>
-          <p className="mt-1 text-sm text-slate-500">Vue d'ensemble de l'activité du support</p>
-        </div>
-        <button
-          onClick={() => setModalOuvert(true)}
-          className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800"
-        >
-          Nouveau ticket
-        </button>
-      </div>
+      <EnTetePage
+        icone={Headset}
+        tuile
+        titre="Tableau de bord"
+        sousTitre="Vue d'ensemble de l'activité du support"
+        action={
+          <button
+            onClick={() => setModalOuvert(true)}
+            className="flex items-center gap-2 rounded-2xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-700/30 hover:bg-blue-800"
+          >
+            <Ticket size={18} />
+            Nouveau ticket
+          </button>
+        }
+      />
 
       {loading && <p className="mt-8 text-slate-500">Chargement...</p>}
 
@@ -59,28 +64,44 @@ export default function DashboardPage() {
       {stats && (
         <>
           <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
-            <StatCard label="Tickets ouverts" value={stats.resume.tickets_ouverts} />
+            <StatCard
+              label="Tickets ouverts"
+              value={stats.resume.tickets_ouverts}
+              icone={Ticket}
+              couleur="bleu"
+            />
             <StatCard
               label="SLA dépassé"
               value={stats.resume.sla_depasse}
               danger={stats.resume.sla_depasse > 0}
+              icone={Hourglass}
+              couleur="rouge"
             />
-            <StatCard label="Résolus aujourd'hui" value={stats.resume.resolus_aujourdhui} />
+            <StatCard
+              label="Résolus aujourd'hui"
+              value={stats.resume.resolus_aujourdhui}
+              icone={CircleCheck}
+              couleur="vert"
+            />
             <StatCard
               label="Temps moyen de résolution"
               value={formatDuree(stats.resume.temps_moyen_minutes)}
+              icone={Clock}
+              couleur="violet"
             />
             <StatCard
               label="Respect du SLA"
               value={stats.resume.respect_sla === null ? '—' : `${stats.resume.respect_sla} %`}
               hint={`${stats.resume.sla_depasse} en retard sur ${stats.resume.tickets_ouverts} ouverts`}
+              icone={Percent}
+              couleur="orange"
             />
           </div>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-3">
-            <WorkloadList techniciens={stats.charge_techniciens} />
+            <WorkloadList techniciens={stats.charge_techniciens} lienVoirPlus="/techniciens" />
             <div className="lg:col-span-2">
-              <LatestTicketsTable tickets={stats.derniers_tickets} />
+              <LatestTicketsTable tickets={stats.derniers_tickets} lienVoirTous="/tickets" />
             </div>
           </div>
         </>
