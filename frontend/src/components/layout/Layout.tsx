@@ -4,7 +4,7 @@ import NotificationHost from '../common/NotificationHost';
 
 export default function Layout() {
   return (
-    <div className="flex h-screen bg-slate-50 print:block print:h-auto">
+    <div className="flex h-screen bg-blue-50 print:block print:h-auto">
       <Sidebar />
       <div className="relative flex min-w-0 flex-1 flex-col bg-linear-to-b from-blue-50 via-blue-50/70 to-slate-50 print:block print:bg-white">
         <div

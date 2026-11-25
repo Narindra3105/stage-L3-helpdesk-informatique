@@ -1,35 +1,49 @@
+import {
+  Activity,
+  BookOpen,
+  Clock,
+  Headset,
+  Inbox,
+  LayoutDashboard,
+  Settings,
+  Ticket,
+  User,
+  Users,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import type { Role } from '../types/user';
 
 export interface LienMenu {
   to: string;
   label: string;
+  icone: LucideIcon;
   end?: boolean;
 }
 
 export const menusParRole: Record<Role, LienMenu[]> = {
   admin: [
-    { to: '/', label: 'Tableau de bord', end: true },
-    { to: '/tickets', label: 'Tickets' },
-    { to: '/base-connaissances', label: 'Base de connaissances' },
-    { to: '/techniciens', label: 'Techniciens' },
-    { to: '/utilisateurs', label: 'Utilisateurs' },
-    { to: '/rapports-sla', label: 'Rapports SLA' },
-    { to: '/parametres', label: 'Paramètres' },
-    { to: '/profil', label: 'Mon profil' },
+    { to: '/', label: 'Tableau de bord', icone: LayoutDashboard, end: true },
+    { to: '/tickets', label: 'Tickets', icone: Ticket },
+    { to: '/base-connaissances', label: 'Base de connaissances', icone: BookOpen },
+    { to: '/techniciens', label: 'Techniciens', icone: Headset },
+    { to: '/utilisateurs', label: 'Utilisateurs', icone: Users },
+    { to: '/rapports-sla', label: 'Rapports SLA', icone: Clock },
+    { to: '/parametres', label: 'Paramètres', icone: Settings },
+    { to: '/profil', label: 'Mon profil', icone: User },
   ],
   technicien: [
-    { to: '/', label: 'Tableau de bord', end: true },
-    { to: '/mes-tickets', label: 'Mes tickets' },
-    { to: '/file-attente', label: "File d'attente" },
-    { to: '/base-connaissances', label: 'Base de connaissances' },
-    { to: '/mon-activite', label: 'Mon activité' },
-    { to: '/profil', label: 'Mon profil' },
+    { to: '/', label: 'Tableau de bord', icone: LayoutDashboard, end: true },
+    { to: '/mes-tickets', label: 'Mes tickets', icone: Ticket },
+    { to: '/file-attente', label: "File d'attente", icone: Inbox },
+    { to: '/base-connaissances', label: 'Base de connaissances', icone: BookOpen },
+    { to: '/mon-activite', label: 'Mon activité', icone: Activity },
+    { to: '/profil', label: 'Mon profil', icone: User },
   ],
   demandeur: [
-    { to: '/', label: 'Accueil', end: true },
-    { to: '/tickets', label: 'Mes tickets' },
-    { to: '/base-connaissances', label: 'Aide' },
-    { to: '/profil', label: 'Mon profil' },
+    { to: '/', label: 'Accueil', icone: LayoutDashboard, end: true },
+    { to: '/tickets', label: 'Mes tickets', icone: Ticket },
+    { to: '/base-connaissances', label: 'Aide', icone: BookOpen },
+    { to: '/profil', label: 'Mon profil', icone: User },
   ],
 };
 
