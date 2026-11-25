@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { getEquipes, getPriorites } from '../../api/referentielService';
 import { getSlas, supprimerSla } from '../../api/slaService';
+import { BoutonModifier, BoutonSupprimer } from '../common/BoutonsActions';
+import ListeStylee from '../common/ListeStylee';
+import type { ColonneListe } from '../common/ListeStylee';
 import Modal from '../common/Modal';
 import PriorityBadge from '../tickets/PriorityBadge';
 import SlaForm from './SlaForm';
@@ -77,6 +80,47 @@ export default function SlaSection() {
     }
   };
 
+  const colonnes: ColonneListe<Sla>[] = [
+    {
+      cle: 'priorite',
+      titre: 'Priorité',
+      rendu: (sla) => {
+        const priorite = prioriteParId.get(sla.priorite_id);
+        return priorite ? (
+          <PriorityBadge nom={priorite.nom} couleur={priorite.couleur ?? COULEUR_PAR_DEFAUT} />
+        ) : (
+          <span className="text-slate-500">#{sla.priorite_id}</span>
+        );
+      },
+    },
+    {
+      cle: 'equipe',
+      titre: 'Équipe',
+      secondaire: true,
+      rendu: (sla) => (
+        <span className="text-slate-600">
+          {sla.equipe_id !== null
+            ? (equipeParId.get(sla.equipe_id) ?? `#${sla.equipe_id}`)
+            : 'Toutes les équipes'}
+        </span>
+      ),
+    },
+    {
+      cle: 'prise',
+      titre: 'Prise en charge',
+      rendu: (sla) => (
+        <span className="font-medium text-slate-900">{formatDelai(sla.delai_premiere_reponse_min)}</span>
+      ),
+    },
+    {
+      cle: 'resolution',
+      titre: 'Résolution',
+      rendu: (sla) => (
+        <span className="font-medium text-slate-900">{formatDelai(sla.delai_resolution_min)}</span>
+      ),
+    },
+  ];
+
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-5">
       <div className="flex items-start justify-between gap-4">
@@ -109,62 +153,21 @@ export default function SlaSection() {
       )}
 
       {slasTries.length > 0 && (
-        <div className="mt-4 scroll-invisible overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                <th className="pb-2 pr-4 font-medium">Priorité</th>
-                <th className="pb-2 pr-4 font-medium">Équipe</th>
-                <th className="pb-2 pr-4 font-medium">Prise en charge</th>
-                <th className="pb-2 pr-4 font-medium">Résolution</th>
-                <th className="pb-2 font-medium" />
-              </tr>
-            </thead>
-            <tbody>
-              {slasTries.map((sla) => {
-                const priorite = prioriteParId.get(sla.priorite_id);
-                return (
-                  <tr key={sla.id} className="border-b border-slate-100 last:border-0">
-                    <td className="py-3 pr-4">
-                      {priorite ? (
-                        <PriorityBadge
-                          nom={priorite.nom}
-                          couleur={priorite.couleur ?? COULEUR_PAR_DEFAUT}
-                        />
-                      ) : (
-                        <span className="text-slate-500">#{sla.priorite_id}</span>
-                      )}
-                    </td>
-                    <td className="py-3 pr-4 text-slate-600">
-                      {sla.equipe_id !== null
-                        ? (equipeParId.get(sla.equipe_id) ?? `#${sla.equipe_id}`)
-                        : 'Toutes les équipes'}
-                    </td>
-                    <td className="py-3 pr-4 font-medium text-slate-900">
-                      {formatDelai(sla.delai_premiere_reponse_min)}
-                    </td>
-                    <td className="py-3 pr-4 font-medium text-slate-900">
-                      {formatDelai(sla.delai_resolution_min)}
-                    </td>
-                    <td className="py-3 text-right">
-                      <button
-                        onClick={() => setModal({ mode: 'edition', sla })}
-                        className="mr-3 text-xs font-medium text-blue-700 hover:underline"
-                      >
-                        Modifier
-                      </button>
-                      <button
-                        onClick={() => supprimer(sla)}
-                        className="text-xs font-medium text-red-600 hover:underline"
-                      >
-                        Supprimer
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div className="mt-4">
+          <ListeStylee
+            integree
+            colonnes={colonnes}
+            lignes={slasTries}
+            cleLigne={(sla) => sla.id}
+            largeurActions="6rem"
+            unite={{ singulier: 'règle', pluriel: 'règles' }}
+            actions={(sla) => (
+              <>
+                <BoutonModifier onClick={() => setModal({ mode: 'edition', sla })} />
+                <BoutonSupprimer onClick={() => supprimer(sla)} />
+              </>
+            )}
+          />
         </div>
       )}
 

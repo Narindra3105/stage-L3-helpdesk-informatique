@@ -4,6 +4,8 @@ import { ChevronRight } from 'lucide-react';
 import { getArticles } from '../api/articleService';
 import { getTickets } from '../api/ticketService';
 import Badge from '../components/common/Badge';
+import ListeStylee from '../components/common/ListeStylee';
+import type { ColonneListe } from '../components/common/ListeStylee';
 import { useAuth } from '../hooks/useAuth';
 import {
   couleurStatutDemandeur,
@@ -15,6 +17,41 @@ import {
 import { messageErreur } from '../utils/erreurs';
 import type { Article } from '../types/article';
 import type { Ticket } from '../types/ticket';
+
+const colonnesTickets: ColonneListe<Ticket>[] = [
+  {
+    cle: 'numero',
+    titre: 'N°',
+    poids: 1.1,
+    rendu: (t) => <span className="text-slate-500">{t.numero}</span>,
+  },
+  {
+    cle: 'sujet',
+    titre: 'Sujet',
+    poids: 2.2,
+    rendu: (t) => (
+      <Link
+        to={`/tickets/${t.id}`}
+        className="block truncate font-medium text-slate-900 hover:text-blue-700"
+      >
+        {t.sujet}
+      </Link>
+    ),
+  },
+  {
+    cle: 'statut',
+    titre: 'Statut',
+    rendu: (t) => (
+      <Badge couleur={couleurStatutDemandeur(t)}>{libelleStatutDemandeur(t)}</Badge>
+    ),
+  },
+  {
+    cle: 'cree',
+    titre: 'Créé',
+    secondaire: true,
+    rendu: (t) => <span className="text-slate-500">{dateCourte(t.date_creation)}</span>,
+  },
+];
 
 export default function DashboardDemandeurPage() {
   const { user } = useAuth();
@@ -112,39 +149,14 @@ export default function DashboardDemandeurPage() {
                   Vous n'avez encore envoyé aucun ticket.
                 </p>
               ) : (
-                <table className="mt-4 w-full text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-slate-200 text-xs uppercase text-slate-400">
-                      <th className="pb-2 font-medium">N°</th>
-                      <th className="pb-2 font-medium">Sujet</th>
-                      <th className="pb-2 font-medium">Statut</th>
-                      <th className="pb-2 text-right font-medium">Créé</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {derniersTickets.map((ticket) => (
-                      <tr key={ticket.id} className="border-b border-slate-100 last:border-0">
-                        <td className="py-3 pr-3 text-slate-500">{ticket.numero}</td>
-                        <td className="py-3 pr-3">
-                          <Link
-                            to={`/tickets/${ticket.id}`}
-                            className="font-medium text-slate-900 hover:text-blue-700"
-                          >
-                            {ticket.sujet}
-                          </Link>
-                        </td>
-                        <td className="py-3 pr-3">
-                          <Badge couleur={couleurStatutDemandeur(ticket)}>
-                            {libelleStatutDemandeur(ticket)}
-                          </Badge>
-                        </td>
-                        <td className="py-3 text-right text-slate-500">
-                          {dateCourte(ticket.date_creation)}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <div className="mt-4">
+                  <ListeStylee
+                    integree
+                    colonnes={colonnesTickets}
+                    lignes={derniersTickets}
+                    cleLigne={(t) => t.id}
+                  />
+                </div>
               )}
             </div>
 

@@ -178,21 +178,20 @@ export default function FileAttentePage() {
             </p>
           )}
 
-          <div className="mt-4 rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="text-base font-semibold text-slate-900">
-              Tickets non assignés · {totalEnAttente}
-            </h2>
-
+          <div className="mt-6">
             {ticketsAffiches.length === 0 ? (
-              <p className="mt-4 text-sm text-slate-500">
+              <p className="text-sm text-slate-500">
                 {totalEnAttente === 0
                   ? 'Aucun ticket en attente de prise en charge.'
                   : 'Aucun ticket ne correspond à votre recherche.'}
               </p>
             ) : (
-              <div className="mt-4">
-                <QueueTable tickets={ticketsAffiches} enCoursId={enCoursId} onPrendre={prendre} />
-              </div>
+              <QueueTable
+                tickets={ticketsAffiches}
+                enCoursId={enCoursId}
+                onPrendre={prendre}
+                signature={`${recherche}|${prioriteFiltre}|${categorieFiltre}`}
+              />
             )}
           </div>
 

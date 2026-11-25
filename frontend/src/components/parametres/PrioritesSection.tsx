@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import { getPriorites, supprimerPriorite } from '../../api/referentielService';
+import { BoutonModifier, BoutonSupprimer } from '../common/BoutonsActions';
+import ListeStylee from '../common/ListeStylee';
+import type { ColonneListe } from '../common/ListeStylee';
 import Modal from '../common/Modal';
 import PriorityBadge from '../tickets/PriorityBadge';
 import PrioriteForm from './PrioriteForm';
@@ -9,6 +12,37 @@ import type { Priorite } from '../../types/referentiel';
 type EtatModal = { mode: 'creation' } | { mode: 'edition'; priorite: Priorite } | null;
 
 const COULEUR_PAR_DEFAUT = '#64748B';
+
+const colonnes: ColonneListe<Priorite>[] = [
+  {
+    cle: 'priorite',
+    titre: 'Priorité',
+    rendu: (p) => <PriorityBadge nom={p.nom} couleur={p.couleur ?? COULEUR_PAR_DEFAUT} />,
+  },
+  {
+    cle: 'niveau',
+    titre: 'Niveau',
+    poids: 0.6,
+    rendu: (p) => p.niveau_ordre,
+  },
+  {
+    cle: 'couleur',
+    titre: 'Couleur',
+    secondaire: true,
+    rendu: (p) => {
+      const couleur = p.couleur ?? COULEUR_PAR_DEFAUT;
+      return (
+        <span className="flex items-center gap-2 text-slate-600">
+          <span
+            className="inline-block h-4 w-4 shrink-0 rounded-full border border-slate-200"
+            style={{ backgroundColor: couleur }}
+          />
+          {couleur}
+        </span>
+      );
+    },
+  },
+];
 
 interface PrioritesSectionProps {
   onModification: () => void;
@@ -101,51 +135,21 @@ export default function PrioritesSection({ onModification }: PrioritesSectionPro
       )}
 
       {triees.length > 0 && (
-        <div className="mt-4 scroll-invisible overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                <th className="pb-2 pr-4 font-medium">Priorité</th>
-                <th className="pb-2 pr-4 font-medium">Niveau</th>
-                <th className="pb-2 pr-4 font-medium">Couleur</th>
-                <th className="pb-2 font-medium" />
-              </tr>
-            </thead>
-            <tbody>
-              {triees.map((priorite) => {
-                const couleur = priorite.couleur ?? COULEUR_PAR_DEFAUT;
-                return (
-                  <tr key={priorite.id} className="border-b border-slate-100 last:border-0">
-                    <td className="py-3 pr-4">
-                      <PriorityBadge nom={priorite.nom} couleur={couleur} />
-                    </td>
-                    <td className="py-3 pr-4 text-slate-700">{priorite.niveau_ordre}</td>
-                    <td className="py-3 pr-4 text-slate-600">
-                      <span
-                        className="mr-2 inline-block h-4 w-4 rounded-full border border-slate-200 align-middle"
-                        style={{ backgroundColor: couleur }}
-                      />
-                      {couleur}
-                    </td>
-                    <td className="py-3 text-right">
-                      <button
-                        onClick={() => setModal({ mode: 'edition', priorite })}
-                        className="mr-3 text-xs font-medium text-blue-700 hover:underline"
-                      >
-                        Modifier
-                      </button>
-                      <button
-                        onClick={() => supprimer(priorite)}
-                        className="text-xs font-medium text-red-600 hover:underline"
-                      >
-                        Supprimer
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div className="mt-4">
+          <ListeStylee
+            integree
+            colonnes={colonnes}
+            lignes={triees}
+            cleLigne={(p) => p.id}
+            largeurActions="6rem"
+            unite={{ singulier: 'priorité', pluriel: 'priorités' }}
+            actions={(p) => (
+              <>
+                <BoutonModifier onClick={() => setModal({ mode: 'edition', priorite: p })} />
+                <BoutonSupprimer onClick={() => supprimer(p)} />
+              </>
+            )}
+          />
         </div>
       )}
 

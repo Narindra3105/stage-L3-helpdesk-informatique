@@ -1,9 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Activity, CalendarDays, Plus, Settings, ShieldCheck, User, Users } from 'lucide-react';
 import { getEquipes } from '../api/referentielService';
 import { getUtilisateurs, supprimerUtilisateur } from '../api/utilisateurService';
 import Avatar from '../components/common/Avatar';
 import Badge from '../components/common/Badge';
+import type { CouleurBadge } from '../components/common/Badge';
+import {
+  BoutonModifier,
+  BoutonMotDePasse,
+  BoutonSupprimer,
+} from '../components/common/BoutonsActions';
+import EnTetePage from '../components/common/EnTetePage';
 import FilterSelect from '../components/common/FilterSelect';
+import ListeStylee from '../components/common/ListeStylee';
+import type { ColonneListe } from '../components/common/ListeStylee';
 import Modal from '../components/common/Modal';
 import SearchInput from '../components/common/SearchInput';
 import ReinitialiserMdpForm from '../components/utilisateurs/ReinitialiserMdpForm';
@@ -14,7 +24,6 @@ import { messageErreur } from '../utils/erreurs';
 import { initiales, nomComplet } from '../utils/format';
 import { libellesRole } from '../utils/roles';
 import {
-  couleursRole,
   infosStatutUtilisateur,
   listeRoles,
   listeStatutsUtilisateur,
@@ -27,6 +36,12 @@ type EtatModal =
   | { mode: 'edition'; utilisateur: Utilisateur }
   | { mode: 'mdp'; utilisateur: Utilisateur }
   | null;
+
+const couleursRolePage: Record<Utilisateur['role'], CouleurBadge> = {
+  admin: 'bleu',
+  technicien: 'orange',
+  demandeur: 'gris',
+};
 
 const titreModal = (etat: Exclude<EtatModal, null>): string => {
   switch (etat.mode) {
@@ -120,20 +135,78 @@ export default function UtilisateursPage() {
     }
   };
 
+  const colonnes: ColonneListe<Utilisateur>[] = [
+    {
+      cle: 'utilisateur',
+      titre: 'Utilisateur',
+      poids: 2.4,
+      icone: User,
+      rendu: (u) => {
+        const estMoi = user !== null && u.id === user.id;
+        return (
+          <div className="flex items-center gap-3">
+            <Avatar texte={initiales(u.prenom, u.nom)} taille="md" />
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-slate-900">
+                {nomComplet(u.prenom, u.nom)}
+                {estMoi && <span className="ml-2 text-xs font-normal text-slate-400">(vous)</span>}
+              </p>
+              <p className="truncate text-xs text-slate-500">{u.email}</p>
+            </div>
+          </div>
+        );
+      },
+    },
+    {
+      cle: 'role',
+      titre: 'Rôle',
+      icone: ShieldCheck,
+      rendu: (u) => <Badge couleur={couleursRolePage[u.role]}>{libellesRole[u.role]}</Badge>,
+    },
+    {
+      cle: 'equipe',
+      titre: 'Équipe',
+      icone: Users,
+      secondaire: true,
+      rendu: (u) =>
+        u.equipe_id !== null ? (equipeParId.get(u.equipe_id) ?? `#${u.equipe_id}`) : '—',
+    },
+    {
+      cle: 'statut',
+      titre: 'Statut',
+      icone: Activity,
+      rendu: (u) => (
+        <Badge point couleur={infosStatutUtilisateur[u.statut].couleur}>
+          {infosStatutUtilisateur[u.statut].libelle}
+        </Badge>
+      ),
+    },
+    {
+      cle: 'activite',
+      titre: 'Dernière activité',
+      poids: 1.4,
+      icone: CalendarDays,
+      secondaire: true,
+      rendu: (u) => formatDateHeure(u.derniere_activite),
+    },
+  ];
+
   return (
     <div>
-      <div className="flex items-start justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Utilisateurs</h1>
-          <p className="mt-1 text-sm text-slate-500">Comptes et rôles de l'application</p>
-        </div>
-        <button
-          onClick={() => setModal({ mode: 'creation' })}
-          className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800"
-        >
-          Ajouter un utilisateur
-        </button>
-      </div>
+      <EnTetePage
+        icone={Users}
+        titre="Utilisateurs"
+        sousTitre="Comptes et rôles de l'application"
+        action={
+          <button
+            onClick={() => setModal({ mode: 'creation' })}
+            className="flex items-center gap-2 rounded-2xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-700/30 hover:bg-blue-800"
+          >
+            <Plus size={18} />
+            Ajouter un utilisateur
+          </button>
+        }
+      />
 
       {loading && <p className="mt-8 text-slate-500">Chargement...</p>}
 
@@ -151,6 +224,7 @@ export default function UtilisateursPage() {
             />
             <FilterSelect
               label="Rôle"
+              icone={Users}
               value={roleFiltre}
               onChange={setRoleFiltre}
               options={listeRoles.map((r) => ({ valeur: r, libelle: libellesRole[r] }))}
@@ -172,92 +246,32 @@ export default function UtilisateursPage() {
             </p>
           )}
 
-          <div className="mt-4 rounded-xl border border-slate-200 bg-white p-5">
-            <p className="text-sm text-slate-500">
-              {utilisateursFiltres.length} utilisateur{utilisateursFiltres.length > 1 ? 's' : ''}
-            </p>
-
-            {utilisateursFiltres.length === 0 ? (
-              <p className="mt-4 text-sm text-slate-500">Aucun utilisateur ne correspond.</p>
-            ) : (
-              <div className="mt-4 scroll-invisible overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                      <th className="pb-2 pr-4 font-medium">Utilisateur</th>
-                      <th className="pb-2 pr-4 font-medium">Rôle</th>
-                      <th className="pb-2 pr-4 font-medium">Équipe</th>
-                      <th className="pb-2 pr-4 font-medium">Statut</th>
-                      <th className="pb-2 pr-4 font-medium">Dernière activité</th>
-                      <th className="pb-2 font-medium" />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {utilisateursFiltres.map((u) => {
-                      const estMoi = user !== null && u.id === user.id;
-                      const infosStatut = infosStatutUtilisateur[u.statut];
-                      return (
-                        <tr key={u.id} className="border-b border-slate-100 last:border-0">
-                          <td className="py-3 pr-4">
-                            <div className="flex items-center gap-3">
-                              <Avatar texte={initiales(u.prenom, u.nom)} />
-                              <div className="min-w-0">
-                                <p className="truncate font-medium text-slate-900">
-                                  {nomComplet(u.prenom, u.nom)}
-                                  {estMoi && (
-                                    <span className="ml-2 text-xs font-normal text-slate-400">
-                                      (vous)
-                                    </span>
-                                  )}
-                                </p>
-                                <p className="truncate text-xs text-slate-500">{u.email}</p>
-                              </div>
-                            </div>
-                          </td>
-                          <td className="py-3 pr-4">
-                            <Badge couleur={couleursRole[u.role]}>{libellesRole[u.role]}</Badge>
-                          </td>
-                          <td className="py-3 pr-4 text-slate-600">
-                            {u.equipe_id !== null
-                              ? (equipeParId.get(u.equipe_id) ?? `#${u.equipe_id}`)
-                              : '—'}
-                          </td>
-                          <td className="py-3 pr-4">
-                            <Badge couleur={infosStatut.couleur}>{infosStatut.libelle}</Badge>
-                          </td>
-                          <td className="py-3 pr-4 text-slate-600">
-                            {formatDateHeure(u.derniere_activite)}
-                          </td>
-                          <td className="whitespace-nowrap py-3 text-right">
-                            <button
-                              onClick={() => setModal({ mode: 'edition', utilisateur: u })}
-                              className="mr-3 text-xs font-medium text-blue-700 hover:underline"
-                            >
-                              Modifier
-                            </button>
-                            <button
-                              onClick={() => setModal({ mode: 'mdp', utilisateur: u })}
-                              className="mr-3 text-xs font-medium text-blue-700 hover:underline"
-                            >
-                              Mot de passe
-                            </button>
-                            {!estMoi && (
-                              <button
-                                onClick={() => supprimer(u)}
-                                className="text-xs font-medium text-red-600 hover:underline"
-                              >
-                                Supprimer
-                              </button>
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
+          {utilisateursFiltres.length === 0 ? (
+            <p className="mt-6 text-sm text-slate-500">Aucun utilisateur ne correspond.</p>
+          ) : (
+            <div className="mt-6">
+              <ListeStylee
+                colonnes={colonnes}
+                lignes={utilisateursFiltres}
+                cleLigne={(u) => u.id}
+                iconeActions={Settings}
+                unite={{ singulier: 'utilisateur', pluriel: 'utilisateurs', icone: Users }}
+                signature={`${recherche}|${roleFiltre}|${statutFiltre}`}
+                actions={(u) => {
+                  const estMoi = user !== null && u.id === user.id;
+                  return (
+                    <>
+                      <BoutonModifier onClick={() => setModal({ mode: 'edition', utilisateur: u })} />
+                      <BoutonMotDePasse
+                        onClick={() => setModal({ mode: 'mdp', utilisateur: u })}
+                      />
+                      {!estMoi && <BoutonSupprimer onClick={() => supprimer(u)} />}
+                    </>
+                  );
+                }}
+              />
+            </div>
+          )}
         </>
       )}
 

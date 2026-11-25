@@ -1,7 +1,8 @@
-type TailleAvatar = 'sm' | 'lg';
+type TailleAvatar = 'sm' | 'md' | 'lg';
 
 const tailles: Record<TailleAvatar, string> = {
   sm: 'h-7 w-7 text-xs',
+  md: 'h-10 w-10 text-sm',
   lg: 'h-12 w-12 text-lg',
 };
 

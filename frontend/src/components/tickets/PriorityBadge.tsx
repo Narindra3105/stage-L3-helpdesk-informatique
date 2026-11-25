@@ -6,7 +6,7 @@ interface PriorityBadgeProps {
 export default function PriorityBadge({ nom, couleur }: PriorityBadgeProps) {
   return (
     <span
-      className="inline-block rounded-full px-2.5 py-0.5 text-xs font-medium"
+      className="inline-block whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold"
       style={{ backgroundColor: `${couleur}1A`, color: couleur }}
     >
       {nom}

@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { getStatuts, supprimerStatut } from '../../api/referentielService';
 import Badge from '../common/Badge';
+import { BoutonModifier, BoutonSupprimer } from '../common/BoutonsActions';
+import ListeStylee from '../common/ListeStylee';
+import type { ColonneListe } from '../common/ListeStylee';
 import Modal from '../common/Modal';
 import StatutForm from './StatutForm';
 import { couleurStatut } from '../../utils/badges';
@@ -59,6 +62,46 @@ export default function StatutsSection() {
     }
   };
 
+  const colonnes: ColonneListe<Statut>[] = [
+    {
+      cle: 'ordre',
+      titre: 'Ordre',
+      poids: 0.5,
+      rendu: (s) => s.ordre,
+    },
+    {
+      cle: 'statut',
+      titre: 'Statut',
+      poids: 1.6,
+      rendu: (s) => (
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <Badge couleur={couleurStatut(s.code)}>{s.nom}</Badge>
+          {s.id === idInitial && <span className="text-xs text-slate-400">statut initial</span>}
+        </div>
+      ),
+    },
+    {
+      cle: 'role',
+      titre: 'Rôle',
+      secondaire: true,
+      rendu: (s) => {
+        const role = infosCodesStatut.find((i) => i.code === s.code);
+        return <span className="text-slate-600">{role ? role.libelle : '—'}</span>;
+      },
+    },
+    {
+      cle: 'type',
+      titre: 'Type',
+      poids: 0.8,
+      rendu: (s) =>
+        s.est_final ? (
+          <Badge couleur="vert">Final</Badge>
+        ) : (
+          <span className="text-slate-500">Non final</span>
+        ),
+    },
+  ];
+
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-5">
       <div className="flex items-start justify-between gap-4">
@@ -92,62 +135,25 @@ export default function StatutsSection() {
       )}
 
       {tries.length > 0 && (
-        <div className="scroll-invisible mt-4 overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                <th className="pb-2 pr-4 font-medium">Ordre</th>
-                <th className="pb-2 pr-4 font-medium">Statut</th>
-                <th className="pb-2 pr-4 font-medium">Rôle</th>
-                <th className="pb-2 pr-4 font-medium">Type</th>
-                <th className="pb-2 font-medium" />
-              </tr>
-            </thead>
-            <tbody>
-              {tries.map((statut) => {
-                const role = infosCodesStatut.find((i) => i.code === statut.code);
-                return (
-                  <tr key={statut.id} className="border-b border-slate-100 last:border-0">
-                    <td className="py-3 pr-4 text-slate-700">{statut.ordre}</td>
-                    <td className="py-3 pr-4">
-                      <Badge couleur={couleurStatut(statut.code)}>{statut.nom}</Badge>
-                      {statut.id === idInitial && (
-                        <span className="ml-2 text-xs text-slate-400">statut initial</span>
-                      )}
-                    </td>
-                    <td className="py-3 pr-4 text-slate-600">{role ? role.libelle : '—'}</td>
-                    <td className="py-3 pr-4">
-                      {statut.est_final ? (
-                        <Badge couleur="vert">Final</Badge>
-                      ) : (
-                        <span className="text-slate-500">Non final</span>
-                      )}
-                    </td>
-                    <td className="whitespace-nowrap py-3 text-right">
-                      <button
-                        onClick={() => setModal({ mode: 'edition', statut })}
-                        className="mr-3 text-xs font-medium text-blue-700 hover:underline"
-                      >
-                        Modifier
-                      </button>
-                      <button
-                        onClick={() => supprimer(statut)}
-                        disabled={statut.code !== null}
-                        title={
-                          statut.code !== null
-                            ? "Ce statut a un rôle : retirez-le d'abord"
-                            : undefined
-                        }
-                        className="text-xs font-medium text-red-600 hover:underline disabled:cursor-not-allowed disabled:text-slate-300 disabled:no-underline"
-                      >
-                        Supprimer
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div className="mt-4">
+          <ListeStylee
+            integree
+            colonnes={colonnes}
+            lignes={tries}
+            cleLigne={(s) => s.id}
+            largeurActions="6rem"
+            unite={{ singulier: 'statut', pluriel: 'statuts' }}
+            actions={(s) => (
+              <>
+                <BoutonModifier onClick={() => setModal({ mode: 'edition', statut: s })} />
+                <BoutonSupprimer
+                  onClick={() => supprimer(s)}
+                  disabled={s.code !== null}
+                  titre={s.code !== null ? "Ce statut a un rôle : retirez-le d'abord" : 'Supprimer'}
+                />
+              </>
+            )}
+          />
         </div>
       )}
 

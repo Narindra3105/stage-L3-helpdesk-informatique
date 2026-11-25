@@ -12,14 +12,16 @@ const styles: Record<CouleurBadge, string> = {
 
 interface BadgeProps {
   couleur: CouleurBadge;
+  point?: boolean;
   children: ReactNode;
 }
 
-export default function Badge({ couleur, children }: BadgeProps) {
+export default function Badge({ couleur, point = false, children }: BadgeProps) {
   return (
     <span
-      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${styles[couleur]}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${styles[couleur]}`}
     >
+      {point && <span className="h-2 w-2 shrink-0 rounded-full bg-current" aria-hidden="true" />}
       {children}
     </span>
   );
