@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
+import { ListChecks } from 'lucide-react';
 import { getStatuts, supprimerStatut } from '../../api/referentielService';
 import Badge from '../common/Badge';
+import BoutonAjouter from '../common/BoutonAjouter';
 import { BoutonModifier, BoutonSupprimer } from '../common/BoutonsActions';
 import ListeStylee from '../common/ListeStylee';
 import type { ColonneListe } from '../common/ListeStylee';
 import Modal from '../common/Modal';
+import EnTeteSection from './EnTeteSection';
 import StatutForm from './StatutForm';
 import { couleurStatut } from '../../utils/badges';
 import { messageErreur } from '../../utils/erreurs';
@@ -103,22 +106,17 @@ export default function StatutsSection() {
   ];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h2 className="text-base font-semibold text-slate-900">Statuts</h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Chaque statut est une colonne du tableau des tickets. Un statut utilisé par des tickets
-            ou qui porte un rôle ne peut pas être supprimé.
-          </p>
-        </div>
-        <button
-          onClick={() => setModal({ mode: 'creation' })}
-          className="shrink-0 rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
-        >
-          Ajouter un statut
-        </button>
-      </div>
+    <div className="rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <EnTeteSection
+        icone={ListChecks}
+        titre="Statuts"
+        description="Chaque statut est une colonne du tableau des tickets. Un statut utilisé par des tickets ou qui porte un rôle ne peut pas être supprimé."
+        action={
+          <BoutonAjouter onClick={() => setModal({ mode: 'creation' })}>
+            Ajouter un statut
+          </BoutonAjouter>
+        }
+      />
 
       {loading && <p className="mt-4 text-sm text-slate-500">Chargement...</p>}
 
@@ -135,14 +133,14 @@ export default function StatutsSection() {
       )}
 
       {tries.length > 0 && (
-        <div className="mt-4">
+        <div className="mt-5">
           <ListeStylee
             integree
             colonnes={colonnes}
             lignes={tries}
             cleLigne={(s) => s.id}
             largeurActions="6rem"
-            unite={{ singulier: 'statut', pluriel: 'statuts' }}
+            unite={{ singulier: 'statut', pluriel: 'statuts', icone: ListChecks }}
             actions={(s) => (
               <>
                 <BoutonModifier onClick={() => setModal({ mode: 'edition', statut: s })} />

@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
+import { Clock } from 'lucide-react';
 import { getEquipes, getPriorites } from '../../api/referentielService';
 import { getSlas, supprimerSla } from '../../api/slaService';
+import BoutonAjouter from '../common/BoutonAjouter';
 import { BoutonModifier, BoutonSupprimer } from '../common/BoutonsActions';
 import ListeStylee from '../common/ListeStylee';
 import type { ColonneListe } from '../common/ListeStylee';
 import Modal from '../common/Modal';
 import PriorityBadge from '../tickets/PriorityBadge';
+import EnTeteSection from './EnTeteSection';
 import SlaForm from './SlaForm';
 import { formatDelai } from '../../utils/format';
 import { messageErreur } from '../../utils/erreurs';
@@ -109,7 +112,9 @@ export default function SlaSection() {
       cle: 'prise',
       titre: 'Prise en charge',
       rendu: (sla) => (
-        <span className="font-medium text-slate-900">{formatDelai(sla.delai_premiere_reponse_min)}</span>
+        <span className="font-medium text-slate-900">
+          {formatDelai(sla.delai_premiere_reponse_min)}
+        </span>
       ),
     },
     {
@@ -122,21 +127,17 @@ export default function SlaSection() {
   ];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h2 className="text-base font-semibold text-slate-900">Règles SLA par priorité</h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Une priorité sans règle crée des tickets sans délai SLA.
-          </p>
-        </div>
-        <button
-          onClick={() => setModal({ mode: 'creation' })}
-          className="shrink-0 rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
-        >
-          Ajouter une règle
-        </button>
-      </div>
+    <div className="rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <EnTeteSection
+        icone={Clock}
+        titre="Règles SLA par priorité"
+        description="Une priorité sans règle crée des tickets sans délai SLA."
+        action={
+          <BoutonAjouter onClick={() => setModal({ mode: 'creation' })}>
+            Ajouter une règle
+          </BoutonAjouter>
+        }
+      />
 
       {loading && <p className="mt-4 text-sm text-slate-500">Chargement...</p>}
 
@@ -153,14 +154,14 @@ export default function SlaSection() {
       )}
 
       {slasTries.length > 0 && (
-        <div className="mt-4">
+        <div className="mt-5">
           <ListeStylee
             integree
             colonnes={colonnes}
             lignes={slasTries}
             cleLigne={(sla) => sla.id}
             largeurActions="6rem"
-            unite={{ singulier: 'règle', pluriel: 'règles' }}
+            unite={{ singulier: 'règle', pluriel: 'règles', icone: Clock }}
             actions={(sla) => (
               <>
                 <BoutonModifier onClick={() => setModal({ mode: 'edition', sla })} />

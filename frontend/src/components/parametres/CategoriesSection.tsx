@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { X } from 'lucide-react';
+import { FolderOpen, X } from 'lucide-react';
 import { creerCategorie, getCategories, supprimerCategorie } from '../../api/referentielService';
+import BoutonAjouter from '../common/BoutonAjouter';
 import { messageErreur } from '../../utils/erreurs';
+import EnTeteSection from './EnTeteSection';
 import type { Categorie } from '../../types/referentiel';
 
 const trierParNom = (liste: Categorie[]): Categorie[] => {
@@ -67,11 +69,12 @@ export default function CategoriesSection() {
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-slate-900">Catégories</h2>
-      <p className="mt-1 text-sm text-slate-500">
-        Utilisées pour classer les tickets et les articles de la base de connaissances.
-      </p>
+    <div className="rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <EnTeteSection
+        icone={FolderOpen}
+        titre="Catégories"
+        description="Utilisées pour classer les tickets et les articles de la base de connaissances."
+      />
 
       {loading && <p className="mt-4 text-sm text-slate-500">Chargement...</p>}
 
@@ -84,11 +87,11 @@ export default function CategoriesSection() {
           {categories.length === 0 ? (
             <p className="mt-4 text-sm text-slate-500">Aucune catégorie pour le moment.</p>
           ) : (
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <ul className="mt-5 flex flex-wrap gap-3">
               {categories.map((categorie) => (
                 <li
                   key={categorie.id}
-                  className="flex items-center gap-1.5 rounded-full bg-slate-100 py-1.5 pl-3.5 pr-2 text-sm text-slate-700"
+                  className="flex items-center gap-2 rounded-full bg-slate-100 py-2 pl-4 pr-3 text-sm text-slate-700"
                 >
                   {categorie.nom}
                   <button
@@ -110,7 +113,7 @@ export default function CategoriesSection() {
             </p>
           )}
 
-          <form onSubmit={ajouter} className="mt-5 flex gap-3">
+          <form onSubmit={ajouter} className="mt-5 flex flex-wrap items-center gap-3">
             <input
               type="text"
               value={nom}
@@ -118,15 +121,11 @@ export default function CategoriesSection() {
               maxLength={100}
               placeholder="Nouvelle catégorie"
               aria-label="Nouvelle catégorie"
-              className="w-full max-w-xs rounded-xl border border-indigo-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+              className="w-full max-w-xs rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 outline-none placeholder:text-slate-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
             />
-            <button
-              type="submit"
-              disabled={ajout || nom.trim() === ''}
-              className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
-            >
-              {ajout ? 'Ajout...' : 'Ajouter'}
-            </button>
+            <BoutonAjouter type="submit" disabled={ajout || nom.trim() === ''}>
+              {ajout ? 'Ajout...' : 'Ajouter une catégorie'}
+            </BoutonAjouter>
           </form>
         </>
       )}

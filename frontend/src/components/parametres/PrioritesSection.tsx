@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
+import { Flag } from 'lucide-react';
 import { getPriorites, supprimerPriorite } from '../../api/referentielService';
+import BoutonAjouter from '../common/BoutonAjouter';
 import { BoutonModifier, BoutonSupprimer } from '../common/BoutonsActions';
 import ListeStylee from '../common/ListeStylee';
 import type { ColonneListe } from '../common/ListeStylee';
 import Modal from '../common/Modal';
 import PriorityBadge from '../tickets/PriorityBadge';
+import EnTeteSection from './EnTeteSection';
 import PrioriteForm from './PrioriteForm';
 import { messageErreur } from '../../utils/erreurs';
 import type { Priorite } from '../../types/referentiel';
@@ -34,7 +37,7 @@ const colonnes: ColonneListe<Priorite>[] = [
       return (
         <span className="flex items-center gap-2 text-slate-600">
           <span
-            className="inline-block h-4 w-4 shrink-0 rounded-full border border-slate-200"
+            className="inline-block h-3.5 w-3.5 shrink-0 rounded-full"
             style={{ backgroundColor: couleur }}
           />
           {couleur}
@@ -104,21 +107,17 @@ export default function PrioritesSection({ onModification }: PrioritesSectionPro
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h2 className="text-base font-semibold text-slate-900">Priorités</h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Une priorité utilisée par des tickets ou des règles SLA ne peut pas être supprimée.
-          </p>
-        </div>
-        <button
-          onClick={() => setModal({ mode: 'creation' })}
-          className="shrink-0 rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
-        >
-          Ajouter une priorité
-        </button>
-      </div>
+    <div className="rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <EnTeteSection
+        icone={Flag}
+        titre="Priorités"
+        description="Une priorité utilisée par des tickets ou des règles SLA ne peut pas être supprimée."
+        action={
+          <BoutonAjouter onClick={() => setModal({ mode: 'creation' })}>
+            Ajouter une priorité
+          </BoutonAjouter>
+        }
+      />
 
       {loading && <p className="mt-4 text-sm text-slate-500">Chargement...</p>}
 
@@ -135,14 +134,14 @@ export default function PrioritesSection({ onModification }: PrioritesSectionPro
       )}
 
       {triees.length > 0 && (
-        <div className="mt-4">
+        <div className="mt-5">
           <ListeStylee
             integree
             colonnes={colonnes}
             lignes={triees}
             cleLigne={(p) => p.id}
             largeurActions="6rem"
-            unite={{ singulier: 'priorité', pluriel: 'priorités' }}
+            unite={{ singulier: 'priorité', pluriel: 'priorités', icone: Flag }}
             actions={(p) => (
               <>
                 <BoutonModifier onClick={() => setModal({ mode: 'edition', priorite: p })} />
