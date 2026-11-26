@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { CalendarDays, Contact, Mail, ShieldCheck, User, Users } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { modifierProfil } from '../../api/profilService';
+import Badge from '../common/Badge';
+import BoutonAjouter from '../common/BoutonAjouter';
+import EnTeteSection from '../parametres/EnTeteSection';
 import { formatDateHeure } from '../../utils/date';
 import { codeStatut, erreursChamps, messageErreur } from '../../utils/erreurs';
 import { libellesRole } from '../../utils/roles';
@@ -27,13 +32,35 @@ const estChampConnu = (champ: string): champ is keyof FormulaireInfos => {
   return champsConnus.includes(champ);
 };
 
+const classeChampIcone = `${classeChamp} pl-11!`;
+
+const classeIcone =
+  'pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-blue-700';
+
+interface LigneInfoProps {
+  icone: LucideIcon;
+  label: string;
+  children: React.ReactNode;
+}
+
+function LigneInfo({ icone: Icone, label, children }: LigneInfoProps) {
+  return (
+    <div className="flex items-center gap-4 py-3">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700">
+        <Icone size={20} />
+      </div>
+      <dt className="flex-1 font-medium text-slate-700">{label}</dt>
+      <dd className="text-right font-medium text-slate-900">{children}</dd>
+    </div>
+  );
+}
+
 export default function ProfilInfosForm({
   profil,
   equipeNom,
   variante = 'complet',
   onSucces,
 }: ProfilInfosFormProps) {
-
   const [erreur, setErreur] = useState<string | null>(null);
   const [succes, setSucces] = useState<boolean>(false);
 
@@ -80,17 +107,22 @@ export default function ProfilInfosForm({
       }
 
       if (!champAssocie) {
-        setErreur(messageErreur(e, 'Impossible d\'enregistrer vos informations.'));
+        setErreur(messageErreur(e, "Impossible d'enregistrer vos informations."));
       }
     }
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-slate-900">Mes informations</h2>
+    <div className="rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <EnTeteSection
+        icone={User}
+        titre="Mes informations"
+        description="Mettez à jour vos informations personnelles"
+      />
+
       {variante === 'demandeur' && (
-        <div className="mt-4 flex items-center gap-3">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-700">
+        <div className="mt-5 flex items-center gap-3">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-700 text-sm font-bold text-white">
             {initiales(profil.prenom, profil.nom)}
           </div>
           <div className="min-w-0">
@@ -101,21 +133,25 @@ export default function ProfilInfosForm({
           </div>
         </div>
       )}
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-4 space-y-4">
+
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-5 space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="nom" className={classeLabel}>
               Nom
             </label>
-            <input
-              id="nom"
-              type="text"
-              className={classeChamp}
-              {...register('nom', {
-                required: 'Le nom est obligatoire',
-                maxLength: { value: 100, message: 'Le nom ne doit pas dépasser 100 caractères' },
-              })}
-            />
+            <div className="relative">
+              <User size={18} className={classeIcone} />
+              <input
+                id="nom"
+                type="text"
+                className={classeChampIcone}
+                {...register('nom', {
+                  required: 'Le nom est obligatoire',
+                  maxLength: { value: 100, message: 'Le nom ne doit pas dépasser 100 caractères' },
+                })}
+              />
+            </div>
             {errors.nom && <p className="mt-1 text-sm text-red-600">{errors.nom.message}</p>}
           </div>
 
@@ -123,14 +159,20 @@ export default function ProfilInfosForm({
             <label htmlFor="prenom" className={classeLabel}>
               Prénom (facultatif)
             </label>
-            <input
-              id="prenom"
-              type="text"
-              className={classeChamp}
-              {...register('prenom', {
-                maxLength: { value: 100, message: 'Le prénom ne doit pas dépasser 100 caractères' },
-              })}
-            />
+            <div className="relative">
+              <Contact size={18} className={classeIcone} />
+              <input
+                id="prenom"
+                type="text"
+                className={classeChampIcone}
+                {...register('prenom', {
+                  maxLength: {
+                    value: 100,
+                    message: 'Le prénom ne doit pas dépasser 100 caractères',
+                  },
+                })}
+              />
+            </div>
             {errors.prenom && <p className="mt-1 text-sm text-red-600">{errors.prenom.message}</p>}
           </div>
         </div>
@@ -139,16 +181,19 @@ export default function ProfilInfosForm({
           <label htmlFor="email" className={classeLabel}>
             Adresse e-mail
           </label>
-          <input
-            id="email"
-            type="email"
-            className={classeChamp}
-            {...register('email', {
-              required: "L'adresse e-mail est obligatoire",
-              pattern: { value: /^\S+@\S+\.\S+$/, message: 'Adresse e-mail invalide' },
-              maxLength: { value: 150, message: "L'e-mail ne doit pas dépasser 150 caractères" },
-            })}
-          />
+          <div className="relative">
+            <Mail size={18} className={classeIcone} />
+            <input
+              id="email"
+              type="email"
+              className={classeChampIcone}
+              {...register('email', {
+                required: "L'adresse e-mail est obligatoire",
+                pattern: { value: /^\S+@\S+\.\S+$/, message: 'Adresse e-mail invalide' },
+                maxLength: { value: 150, message: "L'e-mail ne doit pas dépasser 150 caractères" },
+              })}
+            />
+          </div>
           {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>}
         </div>
 
@@ -160,34 +205,25 @@ export default function ProfilInfosForm({
           </p>
         )}
 
-        <button
-          type="submit"
-          disabled={isSubmitting || !isDirty}
-          className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
-        >
+        <BoutonAjouter type="submit" disabled={isSubmitting || !isDirty}>
           {isSubmitting ? 'Enregistrement...' : 'Enregistrer'}
-        </button>
+        </BoutonAjouter>
       </form>
 
       {(variante === 'complet' || equipeNom) && (
         <dl className="mt-6 divide-y divide-slate-100 border-t border-slate-100 text-sm">
           {variante === 'complet' && (
-            <div className="flex justify-between py-2.5">
-              <dt className="text-slate-500">Rôle</dt>
-              <dd className="font-medium text-slate-900">{libellesRole[profil.role]}</dd>
-            </div>
+            <LigneInfo icone={ShieldCheck} label="Rôle">
+              <Badge couleur="bleu">{libellesRole[profil.role]}</Badge>
+            </LigneInfo>
           )}
-          <div className="flex justify-between py-2.5">
-            <dt className="text-slate-500">{variante === 'demandeur' ? 'Service' : 'Équipe'}</dt>
-            <dd className="font-medium text-slate-900">{equipeNom ?? '—'}</dd>
-          </div>
+          <LigneInfo icone={Users} label={variante === 'demandeur' ? 'Service' : 'Équipe'}>
+            {equipeNom ?? '—'}
+          </LigneInfo>
           {variante === 'complet' && (
-            <div className="flex justify-between py-2.5">
-              <dt className="text-slate-500">Dernière connexion</dt>
-              <dd className="font-medium text-slate-900">
-                {formatDateHeure(profil.derniere_activite)}
-              </dd>
-            </div>
+            <LigneInfo icone={CalendarDays} label="Dernière connexion">
+              {formatDateHeure(profil.derniere_activite)}
+            </LigneInfo>
           )}
         </dl>
       )}

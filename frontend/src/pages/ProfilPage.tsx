@@ -6,6 +6,7 @@ import MotDePasseForm from '../components/profil/MotDePasseForm';
 import ProfilInfosForm from '../components/profil/ProfilInfosForm';
 import { useAuth } from '../hooks/useAuth';
 import { messageErreur } from '../utils/erreurs';
+import { initiales } from '../utils/format';
 import type { Equipe } from '../types/referentiel';
 import type { Role, Utilisateur } from '../types/user';
 
@@ -51,10 +52,22 @@ export default function ProfilPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-slate-900">Mon profil</h1>
-      <p className="mt-1 text-sm text-slate-500">
-        {profil ? sousTitres[profil.role] : 'Vos informations et paramètres de compte'}
-      </p>
+      <div className="flex items-center gap-5">
+        {profil && (
+          <>
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-blue-700 text-2xl font-bold text-white shadow-md shadow-blue-700/25">
+              {initiales(profil.prenom, profil.nom)}
+            </div>
+            <div className="h-12 w-px bg-blue-200" />
+          </>
+        )}
+        <div>
+          <h1 className="text-3xl font-bold text-blue-950">Mon profil</h1>
+          <p className="mt-0.5 text-slate-500">
+            {profil ? sousTitres[profil.role] : 'Vos informations et paramètres de compte'}
+          </p>
+        </div>
+      </div>
 
       {loading && <p className="mt-8 text-slate-500">Chargement...</p>}
 

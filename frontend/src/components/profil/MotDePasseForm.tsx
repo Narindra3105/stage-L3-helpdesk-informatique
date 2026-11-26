@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { Lock, ShieldCheck } from 'lucide-react';
 import { changerMotDePasse } from '../../api/profilService';
+import BoutonAjouter from '../common/BoutonAjouter';
+import EnTeteSection from '../parametres/EnTeteSection';
 import { codeStatut, erreursChamps, messageErreur } from '../../utils/erreurs';
 import { formatDateHeure } from '../../utils/date';
 import { classeChamp, classeLabel } from '../../utils/styles';
@@ -18,6 +21,14 @@ const estChampConnu = (champ: string): champ is 'mdp_actuel' | 'nouveau_mdp' => 
   return champsConnus.includes(champ);
 };
 
+const classeCarte =
+  'rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100';
+
+const classeChampIcone = `${classeChamp} pl-11!`;
+
+const classeIcone =
+  'pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-blue-700';
+
 interface MotDePasseFormProps {
   replie?: boolean;
   derniereConnexion?: string | null;
@@ -28,7 +39,7 @@ export default function MotDePasseForm({ replie = false, derniereConnexion }: Mo
   const [erreur, setErreur] = useState<string | null>(null);
   const [succes, setSucces] = useState<boolean>(false);
   const [afficher, setAfficher] = useState<boolean>(false);
-    const [ouvert, setOuvert] = useState<boolean>(!replie);
+  const [ouvert, setOuvert] = useState<boolean>(!replie);
 
   const {
     register,
@@ -76,7 +87,8 @@ export default function MotDePasseForm({ replie = false, derniereConnexion }: Mo
   };
 
   const typeChamp = afficher ? 'text' : 'password';
-    const annuler = () => {
+
+  const annuler = () => {
     reset();
     setErreur(null);
     setOuvert(false);
@@ -84,8 +96,12 @@ export default function MotDePasseForm({ replie = false, derniereConnexion }: Mo
 
   if (!ouvert) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 className="text-base font-semibold text-slate-900">Sécurité</h2>
+      <div className={classeCarte}>
+        <EnTeteSection
+          icone={ShieldCheck}
+          titre="Sécurité"
+          description="Gérez vos options de sécurité"
+        />
 
         {succes && (
           <p className="mt-4 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700">
@@ -122,21 +138,28 @@ export default function MotDePasseForm({ replie = false, derniereConnexion }: Mo
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-slate-900">Sécurité</h2>
+    <div className={classeCarte}>
+      <EnTeteSection
+        icone={ShieldCheck}
+        titre="Sécurité"
+        description="Gérez vos options de sécurité"
+      />
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-4 space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-5 space-y-4">
         <div>
           <label htmlFor="mdp_actuel" className={classeLabel}>
             Mot de passe actuel
           </label>
-          <input
-            id="mdp_actuel"
-            type={typeChamp}
-            autoComplete="current-password"
-            className={classeChamp}
-            {...register('mdp_actuel', { required: 'Le mot de passe actuel est obligatoire' })}
-          />
+          <div className="relative">
+            <Lock size={18} className={classeIcone} />
+            <input
+              id="mdp_actuel"
+              type={typeChamp}
+              autoComplete="current-password"
+              className={classeChampIcone}
+              {...register('mdp_actuel', { required: 'Le mot de passe actuel est obligatoire' })}
+            />
+          </div>
           {errors.mdp_actuel && (
             <p className="mt-1 text-sm text-red-600">{errors.mdp_actuel.message}</p>
           )}
@@ -146,19 +169,22 @@ export default function MotDePasseForm({ replie = false, derniereConnexion }: Mo
           <label htmlFor="nouveau_mdp" className={classeLabel}>
             Nouveau mot de passe
           </label>
-          <input
-            id="nouveau_mdp"
-            type={typeChamp}
-            autoComplete="new-password"
-            className={classeChamp}
-            {...register('nouveau_mdp', {
-              required: 'Le nouveau mot de passe est obligatoire',
-              minLength: { value: 8, message: 'Au moins 8 caractères' },
-              maxLength: { value: 72, message: 'Au plus 72 caractères' },
-              validate: (valeur, valeurs) =>
-                valeur !== valeurs.mdp_actuel || "Il doit être différent de l'actuel",
-            })}
-          />
+          <div className="relative">
+            <Lock size={18} className={classeIcone} />
+            <input
+              id="nouveau_mdp"
+              type={typeChamp}
+              autoComplete="new-password"
+              className={classeChampIcone}
+              {...register('nouveau_mdp', {
+                required: 'Le nouveau mot de passe est obligatoire',
+                minLength: { value: 8, message: 'Au moins 8 caractères' },
+                maxLength: { value: 72, message: 'Au plus 72 caractères' },
+                validate: (valeur, valeurs) =>
+                  valeur !== valeurs.mdp_actuel || "Il doit être différent de l'actuel",
+              })}
+            />
+          </div>
           {errors.nouveau_mdp && (
             <p className="mt-1 text-sm text-red-600">{errors.nouveau_mdp.message}</p>
           )}
@@ -168,17 +194,20 @@ export default function MotDePasseForm({ replie = false, derniereConnexion }: Mo
           <label htmlFor="confirmation" className={classeLabel}>
             Confirmer le nouveau mot de passe
           </label>
-          <input
-            id="confirmation"
-            type={typeChamp}
-            autoComplete="new-password"
-            className={classeChamp}
-            {...register('confirmation', {
-              required: 'Veuillez confirmer le mot de passe',
-              validate: (valeur, valeurs) =>
-                valeur === valeurs.nouveau_mdp || 'Les deux mots de passe ne correspondent pas',
-            })}
-          />
+          <div className="relative">
+            <Lock size={18} className={classeIcone} />
+            <input
+              id="confirmation"
+              type={typeChamp}
+              autoComplete="new-password"
+              className={classeChampIcone}
+              {...register('confirmation', {
+                required: 'Veuillez confirmer le mot de passe',
+                validate: (valeur, valeurs) =>
+                  valeur === valeurs.nouveau_mdp || 'Les deux mots de passe ne correspondent pas',
+              })}
+            />
+          </div>
           {errors.confirmation && (
             <p className="mt-1 text-sm text-red-600">{errors.confirmation.message}</p>
           )}
@@ -189,6 +218,7 @@ export default function MotDePasseForm({ replie = false, derniereConnexion }: Mo
             type="checkbox"
             checked={afficher}
             onChange={(e) => setAfficher(e.target.checked)}
+            className="h-4 w-4 accent-blue-700"
           />
           Afficher les mots de passe
         </label>
@@ -201,20 +231,16 @@ export default function MotDePasseForm({ replie = false, derniereConnexion }: Mo
           </p>
         )}
 
-        <div className="flex gap-3">
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
-          >
+        <div className="flex flex-wrap gap-3">
+          <BoutonAjouter type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Enregistrement...' : 'Modifier le mot de passe'}
-          </button>
+          </BoutonAjouter>
           {replie && (
             <button
               type="button"
               onClick={annuler}
               disabled={isSubmitting}
-              className="rounded-xl border border-indigo-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
             >
               Annuler
             </button>

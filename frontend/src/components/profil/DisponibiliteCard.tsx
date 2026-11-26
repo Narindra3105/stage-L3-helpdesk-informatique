@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { Activity } from 'lucide-react';
 import { changerDisponibilite } from '../../api/profilService';
 import Badge from '../common/Badge';
+import EnTeteSection from '../parametres/EnTeteSection';
 import { messageErreur } from '../../utils/erreurs';
 import { infosStatutUtilisateur, libellesDisponibilite } from '../../utils/utilisateurs';
 import type { Utilisateur } from '../../types/user';
@@ -30,12 +32,16 @@ export default function DisponibiliteCard({ profil, onChange }: DisponibiliteCar
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-slate-900">Disponibilité</h2>
+    <div className="rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <EnTeteSection
+        icone={Activity}
+        titre="Disponibilité"
+        description="Votre statut et vos nouvelles assignations"
+      />
 
-      <div className="mt-4 flex items-center justify-between">
+      <div className="mt-5 flex items-center justify-between">
         <span className="text-sm text-slate-600">Statut actuel</span>
-        <Badge couleur={infosStatutUtilisateur[profil.statut].couleur}>
+        <Badge couleur={infosStatutUtilisateur[profil.statut].couleur} point>
           {libellesDisponibilite[profil.statut]}
         </Badge>
       </div>
@@ -68,7 +74,9 @@ export default function DisponibiliteCard({ profil, onChange }: DisponibiliteCar
         file d'attente. Vos tickets en cours sont conservés.
       </p>
 
-      {erreur && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{erreur}</p>}
+      {erreur && (
+        <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{erreur}</p>
+      )}
     </div>
   );
 }
