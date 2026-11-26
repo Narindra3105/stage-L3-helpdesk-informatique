@@ -1,30 +1,35 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
+import { MessageCircle, Send } from 'lucide-react';
 import { creerCommentaire, getCommentaires } from '../../api/commentaireService';
+import Avatar from '../common/Avatar';
+import BoutonAjouter from '../common/BoutonAjouter';
 import { useAuth } from '../../hooks/useAuth';
 import { dateMessage } from '../../utils/demandeur';
 import { messageErreur } from '../../utils/erreurs';
-import { nomComplet } from '../../utils/format';
+import { initiales, nomComplet } from '../../utils/format';
 import type { Commentaire } from '../../types/commentaire';
 import type { Ticket } from '../../types/ticket';
 
 interface BulleProps {
   auteur: string;
+  initialesAuteur: string;
   date: string;
   texte: string;
   moi: boolean;
 }
 
-function Bulle({ auteur, date, texte, moi }: BulleProps) {
+function Bulle({ auteur, initialesAuteur, date, texte, moi }: BulleProps) {
   return (
-    <li className={`flex ${moi ? 'justify-end' : 'justify-start'}`}>
+    <li className={`flex items-end gap-3 ${moi ? 'flex-row-reverse' : ''}`}>
+      <Avatar texte={initialesAuteur} taille="md" />
       <div
-        className={`max-w-[85%] rounded-xl px-4 py-3 ${
-          moi ? 'bg-blue-50 text-slate-800' : 'border border-slate-200 bg-white text-slate-800'
+        className={`max-w-[80%] rounded-2xl px-4 py-3 text-slate-800 ${
+          moi ? 'bg-blue-50' : 'bg-slate-50 ring-1 ring-slate-100'
         }`}
       >
         <p className="whitespace-pre-wrap text-sm">{texte}</p>
-        <p className="mt-1.5 text-xs text-slate-400">
+        <p className="mt-1.5 text-xs text-slate-500">
           {auteur} · {date}
         </p>
       </div>
@@ -80,9 +85,14 @@ export default function ConversationDemandeur({ ticket }: ConversationDemandeurP
     }
   };
 
+  const mesInitiales = user ? initiales(user.prenom, user.nom) : '';
+
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-slate-900">Conversation</h2>
+    <div className="rounded-2xl border-l-4 border-l-blue-700 bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <h2 className="flex items-center gap-3 text-lg font-bold text-slate-900">
+        <MessageCircle size={22} className="text-blue-700" />
+        Conversation
+      </h2>
 
       {loading && <p className="mt-4 text-sm text-slate-500">Chargement...</p>}
 
@@ -92,10 +102,11 @@ export default function ConversationDemandeur({ ticket }: ConversationDemandeurP
 
       {!loading && !erreur && (
         <>
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-5 space-y-4">
             {ticket.description && (
               <Bulle
                 auteur="Vous"
+                initialesAuteur={mesInitiales}
                 date={dateMessage(ticket.date_creation)}
                 texte={ticket.description}
                 moi
@@ -109,6 +120,11 @@ export default function ConversationDemandeur({ ticket }: ConversationDemandeurP
                   key={commentaire.id}
                   auteur={
                     moi ? 'Vous' : nomComplet(commentaire.auteur_prenom, commentaire.auteur_nom)
+                  }
+                  initialesAuteur={
+                    moi
+                      ? mesInitiales
+                      : initiales(commentaire.auteur_prenom, commentaire.auteur_nom)
                   }
                   date={dateMessage(commentaire.date_creation)}
                   texte={commentaire.contenu}
@@ -131,15 +147,14 @@ export default function ConversationDemandeur({ ticket }: ConversationDemandeurP
                 maxLength={5000}
                 placeholder="Écrire un message…"
                 aria-label="Écrire un message"
-                className="min-w-0 flex-1 rounded-xl border border-indigo-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+                className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none placeholder:text-slate-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
               />
-              <button
-                type="submit"
-                disabled={envoi || contenu.trim() === ''}
-                className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
-              >
-                {envoi ? 'Envoi...' : 'Envoyer'}
-              </button>
+              <BoutonAjouter type="submit" disabled={envoi || contenu.trim() === ''}>
+                <span className="flex items-center gap-2">
+                  <Send size={16} />
+                  {envoi ? 'Envoi...' : 'Envoyer'}
+                </span>
+              </BoutonAjouter>
             </form>
           )}
 

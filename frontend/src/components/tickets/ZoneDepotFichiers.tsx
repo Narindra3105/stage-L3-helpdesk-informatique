@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { DragEvent } from 'react';
-import { FileText, X } from 'lucide-react';
+import { FileText, Upload, X } from 'lucide-react';
 import { ACCEPT, formatTaille } from '../../utils/fichiers';
 
 interface ZoneDepotFichiersProps {
@@ -40,8 +40,8 @@ export default function ZoneDepotFichiers({
         onDragOver={surSurvol}
         onDragLeave={() => setSurvol(false)}
         onDrop={surDepot}
-        className={`rounded-xl border border-dashed px-4 py-5 text-center text-sm text-slate-500 ${
-          survol ? 'border-blue-600 bg-blue-50' : 'border-indigo-200 bg-white'
+        className={`flex flex-wrap items-center justify-center gap-3 rounded-xl border-2 border-dashed px-4 py-6 text-center text-sm text-slate-500 ${
+          survol ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white'
         }`}
       >
         <input
@@ -56,15 +56,18 @@ export default function ZoneDepotFichiers({
             event.target.value = '';
           }}
         />
-        Déposez un fichier ici ou{' '}
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => inputRef.current?.click()}
-          className="font-semibold text-blue-700 hover:underline disabled:opacity-60"
-        >
-          parcourez
-        </button>
+        <Upload size={22} className="shrink-0 text-slate-500" />
+        <span>
+          Déposez un fichier ici ou{' '}
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={() => inputRef.current?.click()}
+            className="font-semibold text-blue-700 hover:underline disabled:opacity-60"
+          >
+            parcourez
+          </button>
+        </span>
       </div>
 
       {fichiers.length > 0 && (
@@ -72,7 +75,7 @@ export default function ZoneDepotFichiers({
           {fichiers.map((fichier, index) => (
             <li
               key={`${fichier.name}-${index}`}
-              className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2"
+              className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2"
             >
               <FileText size={16} className="shrink-0 text-slate-400" />
               <span className="min-w-0 flex-1 truncate text-sm text-slate-700">{fichier.name}</span>

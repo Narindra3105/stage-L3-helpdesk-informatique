@@ -1,3 +1,4 @@
+import { Tag } from 'lucide-react';
 import FilterSelect from '../common/FilterSelect';
 import type { OptionFiltre } from '../common/FilterSelect';
 import SearchInput from '../common/SearchInput';
@@ -29,7 +30,13 @@ export default function FiltresDemandeur({
     <div className="flex flex-wrap items-center gap-3">
       <SearchInput value={recherche} onChange={onRecherche} placeholder={placeholderRecherche} />
       <FilterSelect label="Statut" value={statut} onChange={onStatut} options={statuts} />
-      <FilterSelect label="Priorité" value={priorite} onChange={onPriorite} options={priorites} />
+      <FilterSelect
+        label="Priorité"
+        icone={Tag}
+        value={priorite}
+        onChange={onPriorite}
+        options={priorites}
+      />
     </div>
   );
 }

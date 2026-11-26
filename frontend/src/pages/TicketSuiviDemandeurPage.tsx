@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, Ticket as IconeTicket } from 'lucide-react';
 import { getTicket } from '../api/ticketService';
 import Badge from '../components/common/Badge';
 import ConversationDemandeur from '../components/tickets/ConversationDemandeur';
@@ -43,8 +44,12 @@ export default function TicketSuiviDemandeurPage() {
   }, [ticketId, idValide]);
 
   const lienRetour = (
-    <Link to="/tickets" className="text-sm font-medium text-blue-700 hover:underline">
-      ← Retour à mes tickets
+    <Link
+      to="/tickets"
+      className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm shadow-blue-900/5 ring-1 ring-slate-100 hover:bg-slate-50"
+    >
+      <ArrowLeft size={16} />
+      Retour à mes tickets
     </Link>
   );
 
@@ -76,17 +81,25 @@ export default function TicketSuiviDemandeurPage() {
     <div>
       {lienRetour}
 
-      <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-400">
-        Suivi du ticket
-      </p>
-      <h1 className="mt-1 text-2xl font-bold text-slate-900">
-        {ticket.numero} · {ticket.sujet}
-      </h1>
-
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <PriorityBadge nom={ticket.priorite_nom} couleur={ticket.priorite_couleur} />
-        <Badge couleur={couleurStatutDemandeur(ticket)}>{libelleStatutDemandeur(ticket)}</Badge>
-        {ticket.categorie_nom && <Badge couleur="gris">{ticket.categorie_nom}</Badge>}
+      <div className="mt-6 flex items-start gap-5">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-blue-700 text-white shadow-md shadow-blue-700/25">
+          <IconeTicket size={32} />
+        </div>
+        <div className="min-w-0">
+          <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">
+            Suivi du ticket
+          </p>
+          <h1 className="mt-1 text-3xl font-bold text-blue-950">
+            {ticket.numero} · {ticket.sujet}
+          </h1>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <PriorityBadge nom={ticket.priorite_nom} couleur={ticket.priorite_couleur} />
+            <Badge couleur={couleurStatutDemandeur(ticket)}>
+              {libelleStatutDemandeur(ticket)}
+            </Badge>
+            {ticket.categorie_nom && <Badge couleur="gris">{ticket.categorie_nom}</Badge>}
+          </div>
+        </div>
       </div>
 
       {estEnAttenteDeReponse(ticket) && !ticket.est_final && (
@@ -95,7 +108,7 @@ export default function TicketSuiviDemandeurPage() {
         </p>
       )}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-3">
+      <div className="mt-6 grid items-start gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <ConversationDemandeur ticket={ticket} />
           <PiecesJointesTicket ticket={ticket} />

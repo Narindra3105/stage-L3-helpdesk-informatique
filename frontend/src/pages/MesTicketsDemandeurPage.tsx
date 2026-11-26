@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { CircleCheck, Hourglass, Plus, Send, Ticket as IconeTicket } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { getTickets } from '../api/ticketService';
 import { getPriorites, getStatuts } from '../api/referentielService';
+import EnTetePage from '../components/common/EnTetePage';
 import Modal from '../components/common/Modal';
 import CarteTicketDemandeur from '../components/tickets/CarteTicketDemandeur';
 import FiltresDemandeur from '../components/tickets/FiltresDemandeur';
@@ -12,10 +15,40 @@ import { messageErreur } from '../utils/erreurs';
 import type { Priorite, Statut } from '../types/referentiel';
 import type { Ticket } from '../types/ticket';
 
-const GROUPES: { cle: GroupeTicket; titre: string; vide: string }[] = [
-  { cle: 'envoyes', titre: 'Envoyés', vide: 'Aucun ticket envoyé' },
-  { cle: 'traitement', titre: 'En traitement', vide: 'Aucun ticket en traitement' },
-  { cle: 'resolus', titre: 'Résolus', vide: 'Aucun ticket résolu' },
+interface InfoGroupe {
+  cle: GroupeTicket;
+  titre: string;
+  vide: string;
+  icone: LucideIcon;
+  pastille: string;
+  iconeVide: string;
+}
+
+const GROUPES: InfoGroupe[] = [
+  {
+    cle: 'envoyes',
+    titre: 'Envoyés',
+    vide: 'Aucun ticket envoyé',
+    icone: Send,
+    pastille: 'bg-blue-100 text-blue-600',
+    iconeVide: 'bg-blue-50 text-blue-300',
+  },
+  {
+    cle: 'traitement',
+    titre: 'En traitement',
+    vide: 'Aucun ticket en traitement',
+    icone: Hourglass,
+    pastille: 'bg-blue-100 text-blue-600',
+    iconeVide: 'bg-blue-50 text-blue-300',
+  },
+  {
+    cle: 'resolus',
+    titre: 'Résolus',
+    vide: 'Aucun ticket résolu',
+    icone: CircleCheck,
+    pastille: 'bg-green-100 text-green-600',
+    iconeVide: 'bg-green-50 text-green-400',
+  },
 ];
 
 export default function MesTicketsDemandeurPage() {
@@ -90,18 +123,21 @@ export default function MesTicketsDemandeurPage() {
 
   return (
     <div>
-      <div className="flex items-start justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Mes tickets</h1>
-          <p className="mt-1 text-sm text-slate-500">Suivez l'avancement de vos demandes</p>
-        </div>
-        <button
-          onClick={() => setModalOuvert(true)}
-          className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800"
-        >
-          Nouveau ticket
-        </button>
-      </div>
+      <EnTetePage
+        icone={IconeTicket}
+        tuile
+        titre="Mes tickets"
+        sousTitre="Suivez l'avancement de vos demandes"
+        action={
+          <button
+            onClick={() => setModalOuvert(true)}
+            className="flex items-center gap-2 rounded-2xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-700/30 hover:bg-blue-800"
+          >
+            <Plus size={18} />
+            Nouveau ticket
+          </button>
+        }
+      />
 
       {loading && <p className="mt-8 text-slate-500">Chargement...</p>}
 
@@ -124,23 +160,37 @@ export default function MesTicketsDemandeurPage() {
             />
           </div>
 
-          <div className="mt-6 grid gap-6 lg:grid-cols-3">
+          <div className="mt-6 grid items-start gap-6 lg:grid-cols-3">
             {GROUPES.map((groupe) => {
               const liste = ticketsFiltres.filter((t) => groupeTicket(t) === groupe.cle);
+              const Icone = groupe.icone;
               return (
-                <section key={groupe.cle}>
-                  <div className="flex items-center gap-2">
-                    <h2 className="text-base font-semibold text-slate-900">{groupe.titre}</h2>
-                    <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-semibold text-slate-600">
+                <section
+                  key={groupe.cle}
+                  className="rounded-2xl bg-white p-5 shadow-md shadow-blue-900/5 ring-1 ring-slate-100"
+                >
+                  <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+                    <div
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${groupe.pastille}`}
+                    >
+                      <Icone size={22} />
+                    </div>
+                    <h2 className="text-lg font-bold text-blue-950">{groupe.titre}</h2>
+                    <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
                       {liste.length}
                     </span>
                   </div>
 
-                  <div className="mt-3 space-y-3">
+                  <div className="mt-4 space-y-3">
                     {liste.length === 0 ? (
-                      <p className="rounded-xl border border-dashed border-slate-300 px-4 py-6 text-center text-sm text-slate-400">
-                        {groupe.vide}
-                      </p>
+                      <div className="flex flex-col items-center py-10 text-center">
+                        <div
+                          className={`flex h-20 w-20 items-center justify-center rounded-full ${groupe.iconeVide}`}
+                        >
+                          <Icone size={40} strokeWidth={1.5} />
+                        </div>
+                        <p className="mt-4 text-sm font-semibold text-slate-500">{groupe.vide}</p>
+                      </div>
                     ) : (
                       liste.map((ticket) => (
                         <CarteTicketDemandeur key={ticket.id} ticket={ticket} />

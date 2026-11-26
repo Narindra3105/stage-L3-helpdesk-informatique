@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Download, FileText, Trash2 } from 'lucide-react';
+import { Download, FileText, Paperclip, Trash2 } from 'lucide-react';
 import {
   envoyerPiecesJointes,
   getPiecesJointes,
   supprimerPieceJointe,
   telechargerPieceJointe,
 } from '../../api/pieceJointeService';
+import BoutonAjouter from '../common/BoutonAjouter';
 import { useAuth } from '../../hooks/useAuth';
 import { messageErreur } from '../../utils/erreurs';
 import { ajouterFichiers, formatTaille } from '../../utils/fichiers';
@@ -94,8 +95,11 @@ export default function PiecesJointesTicket({ ticket }: PiecesJointesTicketProps
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-slate-900">Fichiers joints</h2>
+    <div className="rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <h2 className="flex items-center gap-3 text-lg font-bold text-slate-900">
+        <Paperclip size={22} className="text-blue-700" />
+        Fichiers joints
+      </h2>
 
       {loading && <p className="mt-4 text-sm text-slate-500">Chargement...</p>}
 
@@ -114,7 +118,7 @@ export default function PiecesJointesTicket({ ticket }: PiecesJointesTicketProps
                 return (
                   <li
                     key={piece.id}
-                    className="flex items-center gap-3 rounded-lg border border-slate-200 px-3 py-2"
+                    className="flex items-center gap-3 rounded-xl border border-slate-200 px-3 py-2"
                   >
                     <FileText size={16} className="shrink-0 text-slate-400" />
                     <span className="min-w-0 flex-1 truncate text-sm text-slate-700">
@@ -155,13 +159,11 @@ export default function PiecesJointesTicket({ ticket }: PiecesJointesTicketProps
               />
               {erreurFichiers && <p className="mt-1 text-sm text-red-600">{erreurFichiers}</p>}
               {fichiers.length > 0 && (
-                <button
-                  onClick={envoyer}
-                  disabled={envoi}
-                  className="mt-3 rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
-                >
-                  {envoi ? 'Envoi...' : 'Envoyer les fichiers'}
-                </button>
+                <div className="mt-3">
+                  <BoutonAjouter onClick={envoyer} disabled={envoi}>
+                    {envoi ? 'Envoi...' : 'Envoyer les fichiers'}
+                  </BoutonAjouter>
+                </div>
               )}
             </div>
           )}
