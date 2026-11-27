@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
+import { Clock, Download, Hourglass, Percent, Ticket, TrendingUp } from 'lucide-react';
 import { getRapportSla } from '../api/statsService';
+import BoutonAjouter from '../components/common/BoutonAjouter';
+import EnTetePage from '../components/common/EnTetePage';
 import StatCard from '../components/common/StatCard';
 import SlaChart from '../components/rapports/SlaChart';
 import SlaPriorityTable from '../components/rapports/SlaPriorityTable';
@@ -29,20 +32,22 @@ export default function RapportsSlaPage() {
 
   return (
     <div>
-      <div className="flex items-start justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Rapports SLA</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Performance du support sur les 6 dernières semaines
-          </p>
-        </div>
-        <button
-          onClick={() => window.print()}
-          className="rounded-xl border border-indigo-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 print:hidden"
-        >
-          Exporter en PDF
-        </button>
-      </div>
+      <EnTetePage
+        icone={TrendingUp}
+        tuile
+        titre="Rapports SLA"
+        sousTitre="Performance du support sur les 6 dernières semaines"
+        action={
+          <div className="print:hidden">
+            <BoutonAjouter onClick={() => window.print()}>
+              <span className="flex items-center gap-2">
+                <Download size={16} />
+                Exporter en PDF
+              </span>
+            </BoutonAjouter>
+          </div>
+        }
+      />
 
       {loading && <p className="mt-8 text-slate-500">Chargement...</p>}
 
@@ -56,20 +61,28 @@ export default function RapportsSlaPage() {
             <StatCard
               label="Respect global du SLA"
               value={rapport.resume.respect_sla === null ? '—' : `${rapport.resume.respect_sla} %`}
+              icone={Percent}
+              couleur="orange"
             />
             <StatCard
               label="Tickets créés"
               value={rapport.resume.total_tickets}
               hint="sur les 6 dernières semaines"
+              icone={Ticket}
+              couleur="bleu"
             />
             <StatCard
               label="Retards"
               value={rapport.resume.retards}
               danger={rapport.resume.retards > 0}
+              icone={Hourglass}
+              couleur="rouge"
             />
             <StatCard
               label="Temps moyen de résolution"
               value={formatDuree(rapport.resume.temps_moyen_minutes)}
+              icone={Clock}
+              couleur="violet"
             />
           </div>
 

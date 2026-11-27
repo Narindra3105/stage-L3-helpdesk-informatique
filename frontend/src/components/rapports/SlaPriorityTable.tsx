@@ -1,3 +1,4 @@
+import { Flag } from 'lucide-react';
 import ListeStylee from '../common/ListeStylee';
 import type { ColonneListe } from '../common/ListeStylee';
 import PriorityBadge from '../tickets/PriorityBadge';
@@ -33,10 +34,18 @@ interface SlaPriorityTableProps {
 
 export default function SlaPriorityTable({ priorites }: SlaPriorityTableProps) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-slate-900">Par priorité</h2>
+    <div className="rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <div className="flex items-center gap-3">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700">
+          <Flag size={22} />
+        </div>
+        <div>
+          <h2 className="text-lg font-bold text-blue-950">Par priorité</h2>
+          <p className="text-sm text-slate-500">Respect du SLA selon le niveau de priorité</p>
+        </div>
+      </div>
 
-      <div className="mt-4">
+      <div className="mt-5">
         <ListeStylee
           integree
           colonnes={colonnes}

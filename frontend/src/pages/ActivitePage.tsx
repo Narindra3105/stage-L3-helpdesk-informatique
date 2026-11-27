@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Activity, CircleCheck, Clock, Percent } from 'lucide-react';
 import { getTickets } from '../api/ticketService';
+import EnTetePage from '../components/common/EnTetePage';
 import StatCard from '../components/common/StatCard';
 import ActivityChart from '../components/activite/ActivityChart';
 import CategoryBreakdown from '../components/activite/CategoryBreakdown';
@@ -40,8 +42,12 @@ export default function ActivitePage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-slate-900">Mon activité</h1>
-      <p className="mt-1 text-sm text-slate-500">Vos résultats sur la semaine</p>
+      <EnTetePage
+        icone={Activity}
+        tuile
+        titre="Mon activité"
+        sousTitre="Vos résultats sur la semaine"
+      />
 
       {loading && <p className="mt-8 text-slate-500">Chargement...</p>}
 
@@ -51,21 +57,31 @@ export default function ActivitePage() {
 
       {!loading && !erreur && activite && (
         <>
-          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
-            <StatCard label="Résolus cette semaine" value={activite.resolus} hint={activite.periode} />
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <StatCard
+              label="Résolus cette semaine"
+              value={activite.resolus}
+              hint={activite.periode}
+              icone={CircleCheck}
+              couleur="vert"
+            />
             <StatCard
               label="Respect du SLA"
               value={activite.respectSla === null ? '—' : `${activite.respectSla} %`}
               hint="tickets résolus avec un délai SLA"
+              icone={Percent}
+              couleur="orange"
             />
             <StatCard
               label="Temps moyen"
               value={formatDuree(activite.tempsMoyenMinutes)}
               hint="de la création à la résolution"
+              icone={Clock}
+              couleur="violet"
             />
           </div>
 
-          <div className="mt-6 grid gap-6 lg:grid-cols-3">
+          <div className="mt-6 grid items-start gap-6 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <ActivityChart jours={activite.parJour} />
             </div>
