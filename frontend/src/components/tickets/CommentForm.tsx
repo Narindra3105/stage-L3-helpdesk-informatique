@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { Send, StickyNote } from 'lucide-react';
 import type { TypeCommentaire } from '../../types/commentaire';
 
 type VarianteFormulaire = 'simple' | 'boutons';
@@ -9,6 +10,9 @@ interface CommentFormProps {
   variante?: VarianteFormulaire;
   onEnvoyer: (contenu: string, type: TypeCommentaire) => Promise<boolean>;
 }
+
+const classeBoutonBleu =
+  'flex items-center gap-2 rounded-xl border border-blue-600 bg-blue-600/5 px-4 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-600/10 disabled:opacity-60';
 
 export default function CommentForm({
   peutEcrireNote,
@@ -62,17 +66,18 @@ export default function CommentForm({
             ? 'Répondre au demandeur ou ajouter une note interne…'
             : 'Écrivez votre message…'
         }
-        className="mt-1 w-full rounded-xl border border-indigo-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+        className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none placeholder:text-slate-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
       />
 
       {variante === 'boutons' ? (
-        <div className="mt-3 flex gap-3">
+        <div className="mt-3 flex flex-wrap gap-3">
           <button
             type="button"
             onClick={() => envoyer('public')}
             disabled={envoi || vide}
-            className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+            className={classeBoutonBleu}
           >
+            <Send size={16} />
             Répondre
           </button>
           {peutEcrireNote && (
@@ -80,8 +85,9 @@ export default function CommentForm({
               type="button"
               onClick={() => envoyer('interne')}
               disabled={envoi || vide}
-              className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800 hover:bg-amber-100 disabled:opacity-60"
+              className="flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-800 hover:bg-amber-100 disabled:opacity-60"
             >
+              <StickyNote size={16} />
               Note interne
             </button>
           )}
@@ -101,11 +107,8 @@ export default function CommentForm({
             <span />
           )}
 
-          <button
-            type="submit"
-            disabled={envoi || vide}
-            className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
-          >
+          <button type="submit" disabled={envoi || vide} className={classeBoutonBleu}>
+            <Send size={16} />
             {envoi ? 'Envoi...' : 'Envoyer'}
           </button>
         </div>

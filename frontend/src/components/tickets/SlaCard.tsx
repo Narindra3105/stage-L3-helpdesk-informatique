@@ -1,3 +1,4 @@
+import { Timer } from 'lucide-react';
 import { calculerDelai, resolutionDansLesDelais } from '../../utils/sla';
 import { formatDuree } from '../../utils/format';
 import type { Ticket } from '../../types/ticket';
@@ -10,6 +11,7 @@ export default function SlaCard({ ticket }: SlaCardProps) {
   let valeur = '—';
   let detail = 'Aucun délai SLA défini';
   let enRetard = false;
+  let respecte = false;
 
   if (ticket.date_limite_resolution) {
     if (ticket.est_final) {
@@ -18,6 +20,7 @@ export default function SlaCard({ ticket }: SlaCardProps) {
         valeur = dansLesDelais ? 'Respecté' : 'Dépassé';
         detail = dansLesDelais ? 'Résolu dans les délais' : 'Résolu après la date limite';
         enRetard = !dansLesDelais;
+        respecte = dansLesDelais;
       }
     } else {
       const delai = calculerDelai(ticket);
@@ -34,12 +37,15 @@ export default function SlaCard({ ticket }: SlaCardProps) {
     }
   }
 
+  const couleurValeur = enRetard ? 'text-red-600' : respecte ? 'text-green-600' : 'text-slate-900';
+
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-slate-900">Délai SLA</h2>
-      <p className={`mt-3 text-3xl font-bold ${enRetard ? 'text-red-600' : 'text-slate-900'}`}>
-        {valeur}
-      </p>
+    <div className="rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <h2 className="flex items-center gap-3 text-lg font-bold text-slate-900">
+        <Timer size={22} className="text-blue-700" />
+        Délai SLA
+      </h2>
+      <p className={`mt-4 text-3xl font-bold ${couleurValeur}`}>{valeur}</p>
       <p className="mt-1 text-sm text-slate-500">{detail}</p>
     </div>
   );

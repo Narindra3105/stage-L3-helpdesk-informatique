@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { History, MessageCircle, Ticket as IconeTicket } from 'lucide-react';
 import {
   creerCommentaire,
   getCommentaires,
@@ -79,10 +80,12 @@ export default function TicketComments({ ticket, variante = 'historique' }: Tick
   };
 
   const peutEcrireNote = user !== null && user.role !== 'demandeur';
+  const Icone = variante === 'echanges' ? MessageCircle : History;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-slate-900">
+    <div className="rounded-2xl border-l-4 border-l-blue-700 bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <h2 className="flex items-center gap-3 text-lg font-bold text-slate-900">
+        <Icone size={22} className="text-blue-700" />
         {variante === 'echanges' ? 'Échanges' : 'Historique'}
       </h2>
 
@@ -94,13 +97,13 @@ export default function TicketComments({ ticket, variante = 'historique' }: Tick
 
       {!loading && !erreur && (
         <>
-          <ul className="mt-4 space-y-4">
-            <li className="flex items-center gap-3 text-sm text-slate-500">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-blue-700" />
+          <ul className="mt-5 space-y-4">
+            <li className="flex items-center gap-3 rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue-900">
+              <IconeTicket size={18} className="shrink-0 text-blue-700" />
               <span>
                 Ticket créé par {nomComplet(ticket.demandeur_prenom, ticket.demandeur_nom)}
               </span>
-              <span className="ml-auto text-xs text-slate-400">
+              <span className="ml-auto shrink-0 text-xs text-slate-500">
                 {formatDateHeure(ticket.date_creation)}
               </span>
             </li>

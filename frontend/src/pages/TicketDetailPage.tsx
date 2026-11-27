@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, CircleCheck, FileText, SlidersHorizontal, Ticket as IconeTicket } from 'lucide-react';
 import { assignerTicket, changerStatut, getTicket, prendreTicket } from '../api/ticketService';
 import { getStatuts } from '../api/referentielService';
 import { getUtilisateurs } from '../api/utilisateurService';
@@ -20,7 +21,7 @@ import type { Ticket } from '../types/ticket';
 import type { Utilisateur } from '../types/user';
 
 const classeSelect =
-  'mt-1 w-full rounded-xl border border-indigo-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:opacity-60';
+  'mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:opacity-60';
 
 export default function TicketDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -102,8 +103,12 @@ export default function TicketDetailPage() {
 
   const retour = user ? retourListeTickets[user.role] : retourListeTickets.admin;
   const lienRetour = (
-    <Link to={retour.to} className="text-sm font-medium text-blue-700 hover:underline">
-      ← {retour.label}
+    <Link
+      to={retour.to}
+      className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm shadow-blue-900/5 ring-1 ring-slate-100 hover:bg-slate-50"
+    >
+      <ArrowLeft size={16} />
+      {retour.label}
     </Link>
   );
 
@@ -143,32 +148,37 @@ export default function TicketDetailPage() {
     <div>
       {lienRetour}
 
-      {estTechnicien && (
-        <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-400">
-          Traitement du ticket
-        </p>
-      )}
-
-      <div className={`${estTechnicien ? 'mt-1' : 'mt-4'} flex flex-wrap items-center gap-3`}>
-        <h1 className="text-2xl font-bold text-slate-900">
-          {ticket.numero} · {ticket.sujet}
-        </h1>
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <PriorityBadge nom={ticket.priorite_nom} couleur={ticket.priorite_couleur} />
-        <Badge couleur={couleurStatut(ticket.statut_code)}>{ticket.statut_nom}</Badge>
-        {ticket.categorie_nom && <Badge couleur="gris">{ticket.categorie_nom}</Badge>}
+      <div className="mt-6 flex items-start gap-5">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-blue-700 text-white shadow-md shadow-blue-700/25">
+          <IconeTicket size={32} />
+        </div>
+        <div className="min-w-0">
+          <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">
+            {estTechnicien ? 'Traitement du ticket' : 'Détail du ticket'}
+          </p>
+          <h1 className="mt-1 text-3xl font-bold text-blue-950">
+            {ticket.numero} · {ticket.sujet}
+          </h1>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <PriorityBadge nom={ticket.priorite_nom} couleur={ticket.priorite_couleur} />
+            <Badge couleur={couleurStatut(ticket.statut_code)}>{ticket.statut_nom}</Badge>
+            {ticket.categorie_nom && <Badge couleur="gris">{ticket.categorie_nom}</Badge>}
+          </div>
+        </div>
       </div>
 
       {erreurAction && (
         <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{erreurAction}</p>
       )}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-3">
+      <div className="mt-6 grid items-start gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="text-base font-semibold text-slate-900">Description</h2>
-            <p className="mt-3 whitespace-pre-wrap text-sm text-slate-700">
+          <div className="rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+            <h2 className="flex items-center gap-3 text-lg font-bold text-slate-900">
+              <FileText size={22} className="text-blue-700" />
+              Description
+            </h2>
+            <p className="mt-4 whitespace-pre-wrap text-sm text-slate-700">
               {ticket.description ?? 'Aucune description.'}
             </p>
           </div>
@@ -189,8 +199,11 @@ export default function TicketDetailPage() {
           )}
 
           {estAdmin && (
-            <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
-              <h2 className="text-base font-semibold text-slate-900">Actions</h2>
+            <div className="space-y-4 rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+              <h2 className="flex items-center gap-3 text-lg font-bold text-slate-900">
+                <SlidersHorizontal size={22} className="text-blue-700" />
+                Actions
+              </h2>
 
               <div>
                 <label htmlFor="statut" className="block text-sm font-medium text-slate-700">
@@ -240,8 +253,9 @@ export default function TicketDetailPage() {
                 <button
                   onClick={() => appliquer(() => changerStatut(ticket.id, statutResolu.id))}
                   disabled={enCours}
-                  className="w-full rounded-xl bg-blue-700 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-blue-600 bg-blue-600/5 px-4 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-600/10 disabled:opacity-60"
                 >
+                  <CircleCheck size={18} />
                   Marquer comme résolu
                 </button>
               )}

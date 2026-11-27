@@ -1,4 +1,12 @@
 import { useState } from 'react';
+import {
+  ArrowRightLeft,
+  CircleCheck,
+  Pause,
+  Play,
+  SlidersHorizontal,
+  UserCheck,
+} from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import Modal from '../common/Modal';
 import TransfertForm from './TransfertForm';
@@ -7,10 +15,10 @@ import type { Statut } from '../../types/referentiel';
 import type { Ticket } from '../../types/ticket';
 
 const classePrimaire =
-  'w-full rounded-xl bg-blue-700 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60';
+  'flex w-full items-center justify-center gap-2 rounded-xl border border-blue-600 bg-blue-600/5 px-4 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-600/10 disabled:opacity-60';
 
 const classeSecondaire =
-  'w-full rounded-xl border border-indigo-200 bg-white py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60';
+  'flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60';
 
 interface TicketActionsTechnicienProps {
   ticket: Ticket;
@@ -49,6 +57,7 @@ export default function TicketActionsTechnicien({
     if (ticket.technicien_id === null) {
       return (
         <button onClick={onPrendre} disabled={enCours} className={classePrimaire}>
+          <UserCheck size={18} />
           Prendre ce ticket
         </button>
       );
@@ -68,6 +77,7 @@ export default function TicketActionsTechnicien({
             disabled={enCours}
             className={classePrimaire}
           >
+            <CircleCheck size={18} />
             Marquer comme résolu
           </button>
         )}
@@ -78,6 +88,7 @@ export default function TicketActionsTechnicien({
             disabled={enCours}
             className={classeSecondaire}
           >
+            <Play size={16} />
             {statutAttente && ticket.statut_id === statutAttente.id
               ? 'Reprendre le traitement'
               : 'Démarrer le traitement'}
@@ -90,6 +101,7 @@ export default function TicketActionsTechnicien({
             disabled={enCours}
             className={classeSecondaire}
           >
+            <Pause size={16} />
             Mettre en attente
           </button>
         )}
@@ -99,6 +111,7 @@ export default function TicketActionsTechnicien({
           disabled={enCours}
           className={classeSecondaire}
         >
+          <ArrowRightLeft size={16} />
           Transférer à un collègue
         </button>
       </>
@@ -106,10 +119,13 @@ export default function TicketActionsTechnicien({
   };
 
   return (
-    <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-base font-semibold text-slate-900">Actions</h2>
+    <div className="space-y-3 rounded-2xl bg-white p-6 shadow-md shadow-blue-900/5 ring-1 ring-slate-100">
+      <h2 className="flex items-center gap-3 text-lg font-bold text-slate-900">
+        <SlidersHorizontal size={22} className="text-blue-700" />
+        Actions
+      </h2>
 
-      {renduActions()}
+      <div className="space-y-3 pt-1">{renduActions()}</div>
 
       {transfertOuvert && (
         <Modal titre="Transférer à un collègue" onFermer={() => setTransfertOuvert(false)}>
