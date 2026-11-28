@@ -61,7 +61,7 @@ router.patch(
 );
 router.delete(
   '/:id',
-  roleMiddleware('admin'),
+  roleMiddleware('admin', 'demandeur'),
   idRule,
   validate,
   ticketController.remove

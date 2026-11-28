@@ -1,9 +1,13 @@
+const fs = require('fs');
+const path = require('path');
 const ticketModel = require('../models/ticket.model');
+const pieceJointeModel = require('../models/piece_jointe.model');
 const AppError = require('../utils/AppError');
 const handleDbError = require('../utils/handleDbError');
 const utilisateurModel = require('../models/utilisateur.model');
 const statutModel = require('../models/statut.model');
 const { verifierAccesTicket } = require('../utils/accesTicket');
+const { DOSSIER } = require('../middlewares/upload.middleware');
 
 const MESSAGES_DB = {
     referenced: 'Ce ticket est lié à des commentaires',
@@ -229,15 +233,54 @@ exports.transferer = async (req, res) => {
     res.json(ticketMaj);
 };
 
-exports.remove = async (req, res) =>{
+const supprimerFichiersDuDisque = async (nomsStockes) => {
+    await Promise.all(
+        nomsStockes.map((nom) => fs.promises.unlink(path.join(DOSSIER, nom)).catch(() => {}))
+    );
+};
+
+exports.remove = async (req, res) => {
     const existant = await ticketModel.findById(req.params.id);
-    if(!existant){
+    if (!existant) {
         throw new AppError('Ticket introuvable', 404);
     }
+
+    const { role, id: userId } = req.user;
+
+    if (role !== 'admin' && role !== 'demandeur') {
+        throw new AppError('Accès refusé : droits insuffisants', 403);
+    }
+
+    if (role === 'demandeur' && existant.demandeur_id !== userId) {
+        throw new AppError('Accès refusé à ce ticket', 403);
+    }
+
+    const nomsStockes = await pieceJointeModel.nomsStockesParTicket(existant.id);
+
     try {
-        await ticketModel.remove(req.params.id);
-        res.status(204).send();
-    }catch (err){
+        if (role === 'admin') {
+            await ticketModel.remove(existant.id);
+        } else {
+            const [statutInitial] = await statutModel.findAll();
+            const supprime = await ticketModel.removeParDemandeur(
+                existant.id,
+                userId,
+                statutInitial.id
+            );
+            if (!supprime) {
+                throw new AppError(
+                    'Ce ticket est déjà pris en charge et ne peut plus être annulé',
+                    409
+                );
+            }
+        }
+    } catch (err) {
+        if (err instanceof AppError) {
+            throw err;
+        }
         handleDbError(err, MESSAGES_DB);
     }
+
+    await supprimerFichiersDuDisque(nomsStockes);
+    res.status(204).send();
 };

@@ -1,12 +1,26 @@
 import { useEffect, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, CircleCheck, FileText, SlidersHorizontal, Ticket as IconeTicket } from 'lucide-react';
-import { assignerTicket, changerStatut, getTicket, prendreTicket } from '../api/ticketService';
+import {
+  ArrowLeft,
+  CircleCheck,
+  FileText,
+  SlidersHorizontal,
+  Ticket as IconeTicket,
+  Trash2,
+} from 'lucide-react';
+import {
+  assignerTicket,
+  changerStatut,
+  getTicket,
+  prendreTicket,
+  supprimerTicket,
+} from '../api/ticketService';
 import { getStatuts } from '../api/referentielService';
 import { getUtilisateurs } from '../api/utilisateurService';
 import { useAuth } from '../hooks/useAuth';
 import Badge from '../components/common/Badge';
+import ModalConfirmation from '../components/common/ModalConfirmation';
 import PriorityBadge from '../components/tickets/PriorityBadge';
 import SlaCard from '../components/tickets/SlaCard';
 import TicketActionsTechnicien from '../components/tickets/TicketActionsTechnicien';
@@ -40,6 +54,9 @@ export default function TicketDetailPage() {
   const [erreur, setErreur] = useState<string | null>(null);
   const [erreurAction, setErreurAction] = useState<string | null>(null);
   const [enCours, setEnCours] = useState<boolean>(false);
+  const [suppressionOuverte, setSuppressionOuverte] = useState<boolean>(false);
+  const [suppressionEnCours, setSuppressionEnCours] = useState<boolean>(false);
+  const [erreurSuppression, setErreurSuppression] = useState<string | null>(null);
 
   useEffect(() => {
     if (!idValide) {
@@ -102,6 +119,27 @@ export default function TicketDetailPage() {
   };
 
   const retour = user ? retourListeTickets[user.role] : retourListeTickets.admin;
+
+  const fermerSuppression = () => {
+    setSuppressionOuverte(false);
+    setErreurSuppression(null);
+  };
+
+  const confirmerSuppression = async () => {
+    if (!ticket) {
+      return;
+    }
+    setErreurSuppression(null);
+    setSuppressionEnCours(true);
+    try {
+      await supprimerTicket(ticket.id);
+      navigate(retour.to);
+    } catch (e) {
+      setErreurSuppression(messageErreur(e, 'Impossible de supprimer le ticket.'));
+      setSuppressionEnCours(false);
+    }
+  };
+
   const lienRetour = (
     <Link
       to={retour.to}
@@ -259,6 +297,17 @@ export default function TicketDetailPage() {
                   Marquer comme résolu
                 </button>
               )}
+
+              <div className="border-t border-slate-100 pt-4">
+                <button
+                  onClick={() => setSuppressionOuverte(true)}
+                  disabled={enCours}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-100 disabled:opacity-60"
+                >
+                  <Trash2 size={18} />
+                  Supprimer le ticket
+                </button>
+              </div>
             </div>
           )}
 
@@ -266,6 +315,18 @@ export default function TicketDetailPage() {
           <SlaCard ticket={ticket} />
         </div>
       </div>
+
+      {suppressionOuverte && (
+        <ModalConfirmation
+          titre="Supprimer le ticket"
+          message={`Le ticket ${ticket.numero} sera supprimé définitivement, avec ses commentaires et ses fichiers joints. Cette action est irréversible.`}
+          libelleConfirmer="Supprimer définitivement"
+          enCours={suppressionEnCours}
+          erreur={erreurSuppression}
+          onConfirmer={confirmerSuppression}
+          onAnnuler={fermerSuppression}
+        />
+      )}
     </div>
   );
 }

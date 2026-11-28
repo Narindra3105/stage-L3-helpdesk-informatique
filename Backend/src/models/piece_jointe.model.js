@@ -29,6 +29,14 @@ const findById = async (id) => {
     return rows[0];
 };
 
+const nomsStockesParTicket = async (ticketId) => {
+    const [rows] = await pool.query(
+        'SELECT nom_stocke FROM piece_jointe WHERE ticket_id = ?',
+        [ticketId]
+    );
+    return rows.map((r) => r.nom_stocke);
+};
+
 const creerPlusieurs = async (ticketId, utilisateurId, fichiers) => {
     const valeurs = fichiers.map((f) => [
         ticketId,
@@ -53,4 +61,4 @@ const remove = async (id) => {
     await pool.query('DELETE FROM piece_jointe WHERE id = ?', [id]);
 };
 
-module.exports = { findByTicket, findById, creerPlusieurs, remove };
+module.exports = { findByTicket, findById, nomsStockesParTicket, creerPlusieurs, remove };

@@ -48,3 +48,6 @@ export const transfererTicket = async (id: number, technicienId: number): Promis
   });
   return data;
 };
+export const supprimerTicket = async (id: number): Promise<void> => {
+  await axiosClient.delete(`/tickets/${id}`);
+};

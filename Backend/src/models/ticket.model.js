@@ -124,6 +124,15 @@ const remove = async (id) => {
     await pool.query('DELETE FROM ticket WHERE id = ?', [id]);
 };
 
+const removeParDemandeur = async (id, demandeurId, statutInitialId) => {
+    const [result] = await pool.query(
+        `DELETE FROM ticket
+         WHERE id = ? AND demandeur_id = ? AND technicien_id IS NULL AND statut_id = ?`,
+        [id, demandeurId, statutInitialId]
+    );
+    return result.affectedRows === 1;
+};
+
 const assigner = async (id, technicienId) => {
     await pool.query(
         'UPDATE ticket SET technicien_id = ? WHERE id = ?',
@@ -169,4 +178,4 @@ const equipeParDefaut = async () => {
     const [rows] = await pool.query('SELECT id FROM equipe WHERE nom = ?', [NOM_EQUIPE_DEFAUT]);
     return rows[0] ? rows[0].id : null;
 };
-module.exports = { findAll, findById, create, assigner,changerStatut,prendre,transferer, update, remove,equipeParDefaut };
+module.exports = { findAll, findById, create, assigner,changerStatut,prendre,transferer, update, remove,removeParDemandeur,equipeParDefaut };
